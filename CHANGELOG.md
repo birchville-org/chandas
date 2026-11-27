@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.0 (2026-11-27)
+
+### Datenintegrität & Kernfunktionen
+- Neues Subprojekt `MahishasuraMardini/` mit allen 21 Strophen × 4 Pādas des *Mahiṣāsuramardini Stotram* in Devanāgarī, IAST und deutscher Übersetzung (`MahishasuraMardini/input/strophen.json`, `MahishasuraMardini/work/build.py`) inklusive Korrektur von drei Fehlern aus der Textvorlage (kyrillische Zeichen in Strophe 15 Pāda 3, `jaducitamatra` -> `yaducitamatra` und Strophennummer `10` -> `21` in Strophe 21) sowie einheitlichem Daṇḍa-Abstand.
+- Interaktive Leseoberfläche unter `MahishasuraMardini/docs/index.html` (`stotram.css`) mit Ebenen-Toggles (`Devanāgarī`, `IAST`, `Deutsch`) und Strophen-Schnellnavigation (`1`–`21`).
+- Landingpage `index.html` um den Eintrag `MahishasuraMardini/` neben `SanskritMetrik` erweitert; `README.md` auf vollständige Doku-Parität aktualisiert.
+
+### Sicherheit & Sandbox
+- Strikte Eingabe- und UTF-8/Ziffern-Validierung in `MahishasuraMardini/work/build.py`, HTML-Escaping über `html.escape` sowie Ausschluss kyrillischer Zeichen.
+
+### Performance & Rendering
+- Einheitlicher Birchville-Standard Day/Night-Theme-Toggle (`theme.js`, inline FOUC-Prävention, `:has`-Meta-Sync und `light-dark()`) über die Root-Landingpage sowie alle Seiten von `SanskritMetrik/` und `MahishasuraMardini/`.
+
+### Struktur & Build
+- Eigenständig auslieferbare `MahishasuraMardini/docs/`-Struktur im Birchville-„Scholarly Synthesis“-Design, automatisch durch `.github/workflows/deploy.yml` (`for dir in */docs`) in das GitHub-Pages-Artefakt integriert.
+
 ## v0.2.0 (2026-11-27)
 
 ### Datenintegrität & Kernfunktionen
