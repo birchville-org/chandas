@@ -23,3 +23,4 @@ Lokale Rohaufnahmen (`*/input/Original_iPhone/`), Audacity-Arbeitsdateien (`*/wo
 ## Subprojekte
 
 - `SanskritMetrik/` – 11 klassische Sanskrit-Versmaße (Aufnahme: Prof. Anna Esposito, UZH, 17.11.2026; Bearbeitung: Marco Demarmels, 27.11.2026). Live unter `https://docs.birchville.org/chandas/SanskritMetrik/` (Redirect von `https://chandas.birchville.org/SanskritMetrik/`).
+- `MahishasuraMardini/` – Mahiṣāsuramardini Stotram, 21 Strophen in Devanāgarī, IAST und deutscher Übersetzung (`python3 MahishasuraMardini/work/build.py`). Live unter `https://docs.birchville.org/chandas/MahishasuraMardini/` (Redirect von `https://chandas.birchville.org/MahishasuraMardini/`).
