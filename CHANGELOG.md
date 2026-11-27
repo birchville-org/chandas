@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.0 (2026-11-27)
+
+### Datenintegrität & Kernfunktionen
+- Root-Einstiegsseite (`index.html`) im Birchville-„Scholarly Synthesis“-Design mit Rückverweis auf `https://birchville.org/` und Übersicht der Subprojekte.
+- Rückverweis `← Chandas` sowie abgegrenzter „Daily Specials“-Kasten in `SanskritMetrik/docs/index.html` (`final.py`, `birchville.css`).
+
+### Sicherheit & Sandbox
+- `.gitignore` um `_site/` ergänzt; GitHub-Actions-Permissions (`contents: read`, `pages: write`, `id-token: write`) für Pages-Deployment ohne `pull_request`-Trigger.
+
+### Performance & Rendering
+- `og:image` und `twitter:image` durchgängig auf `https://docs.birchville.org/chandas/og-icon.png` ausgerichtet.
+
+### Struktur & Build
+- GitHub-Pages-Workflow `.github/workflows/deploy.yml` zur Auslieferung nach `https://docs.birchville.org/chandas/` (erreichbar über Traefik-Redirect `https://chandas.birchville.org/`).
+- `README.md` aktualisiert (Publikations-URL, `_site/`-Build-Dokumentation, Entfernung der ungenutzten `ffprobe`-Angabe).
+
 ## v0.1.0 (2026-11-27)
 
 ### Datenintegrität & Kernfunktionen
