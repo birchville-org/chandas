@@ -1,20 +1,20 @@
 # Chandas
 
-Sammlung von Subprojekten zur Sanskrit-Metrik (*Chandas*) mit Audiosegmenten, kuratierten Silbennotationen und statischen HTML-Leseseiten für `birchville.org`.
+Sammlung von Subprojekten zur Sanskrit-Metrik (*Chandas*) mit Audiosegmenten, kuratierten Silbennotationen und statischen HTML-Leseseiten, publiziert über GitHub Pages unter [https://chandas.birchville.org/](https://chandas.birchville.org/).
 
-## Verzeichnisstruktur pro Subprojekt
+## Publikation & Verzeichnisstruktur
 
-Jedes Subprojekt folgt einer einheitlichen 3-Ordner-Aufteilung:
+- `index.html`, `CNAME` und `.github/workflows/deploy.yml` bilden den Einstiegspunkt für GitHub Pages (`_site/` wird beim Workflow-Deploy aus `CNAME`, `index.html`, gemeinsamen Assets und jedem `<Subprojekt>/docs/` unter `/<Subprojekt>/` zusammengestellt).
+- Jedes Subprojekt folgt einer einheitlichen 3-Ordner-Aufteilung:
+  - `input/` – Quell- und Masterdaten (zugeschnittene Audiosegmente unter `segmente/`, Text- und Übersetzungsdateien unter `texte/`, kuratierte Silben- und Notentabellen unter `silben/`, `Marken_alle.txt` als reine Referenzdokumentation der manuellen Schnittmarken – wird von keinem Skript eingelesen).
+  - `work/` – Analyse-, Editor- und Build-Skripte (`pitch.py`, `silbennoten.py`, `final.py`) sowie HTML-Templates (`editor.html`, `final.html`).
+  - `docs/` – Eigenständig auslieferbare, statische Publikationsseiten (`index.html`, `<metrum>.html`, `birchville.css`, `assets/`, `audio/<metrum>.m4a`) im Birchville-„Scholarly Synthesis“-Design (Light/Dark Mode, responsives Viewport-Layout, Brand- und Link-Preview-Meta-Tags). Die Editionsoberfläche ist bewusst einsprachig Deutsch (`de`) passend zu den deutschen Versübersetzungen unter `input/texte/`.
 
-- `input/` – Quell- und Masterdaten (zugeschnittene Audiosegmente unter `segmente/`, Text- und Übersetzungsdateien unter `texte/`, kuratierte Silben- und Notentabellen unter `silben/`, `Marken_alle.txt` als reine Referenzdokumentation der manuellen Schnittmarken – wird von keinem Skript eingelesen).
-- `work/` – Analyse-, Editor- und Build-Skripte (`pitch.py`, `silbennoten.py`, `final.py`) sowie HTML-Templates (`editor.html`, `final.html`).
-- `docs/` – Eigenständig auslieferbare, statische Publikationsseiten (`index.html`, `<metrum>.html`, `birchville.css`, `assets/`, `audio/<metrum>.m4a`) im Birchville-„Scholarly Synthesis“-Design (Light/Dark Mode, responsives Viewport-Layout, Brand- und Link-Preview-Meta-Tags). Die Editionsoberfläche ist bewusst einsprachig Deutsch (`de`) passend zu den deutschen Versübersetzungen unter `input/texte/`.
-
-Lokale Rohaufnahmen (`*/input/Original_iPhone/`), Audacity-Arbeitsdateien (`*/work/*.aup4*`, `*/work/*.aiff`) und generierte Editor-HTML-Seiten (`*/work/editor/`) sind über `.gitignore` ausgeschlossen.
+Lokale Rohaufnahmen (`*/input/Original_iPhone/`), Audacity-Arbeitsdateien (`*/work/*.aup4*`, `*/work/*.aiff`), temporäre Build-Ausgaben (`_site/`) und generierte Editor-HTML-Seiten (`*/work/editor/`) sind über `.gitignore` ausgeschlossen.
 
 ## Voraussetzungen & Pipeline (`SanskritMetrik`)
 
-- **Voraussetzungen**: Python 3 (nur Standardbibliothek) sowie `ffmpeg` / `ffprobe` im `PATH` (für die Audioanalyse in `pitch.py` bzw. Containerprüfung).
+- **Voraussetzungen**: Python 3 (nur Standardbibliothek) sowie `ffmpeg` im `PATH` (nur für `pitch.py` über `silbennoten.py`, falls eine `.tsv`-Datei noch nicht existiert und neu aus Audio berechnet wird).
 - **Ablauf**:
   1. `python3 SanskritMetrik/work/silbennoten.py` – erzeugt fehlende `input/silben/<name>_silben.tsv` (vorhandene `.tsv`-Dateien werden **nie** überschrieben; zum Neuberechnen zuerst löschen) und generiert lokale Editor-Seiten unter `SanskritMetrik/work/editor/<name>.html`.
   2. Optionale manuelle Tonhöhen- und Timing-Korrektur im Browser über `SanskritMetrik/work/editor/<name>.html`, anschließend über „TSV speichern“ direkt nach `SanskritMetrik/input/silben/<name>_silben.tsv` sichern.
@@ -22,4 +22,4 @@ Lokale Rohaufnahmen (`*/input/Original_iPhone/`), Audacity-Arbeitsdateien (`*/wo
 
 ## Subprojekte
 
-- `SanskritMetrik/` – 11 klassische Sanskrit-Versmaße (Aufnahme: Prof. Anna Esposito, UZH, 17.11.2026; Bearbeitung: Marco Demarmels, 27.11.2026).
+- `SanskritMetrik/` – 11 klassische Sanskrit-Versmaße (Aufnahme: Prof. Anna Esposito, UZH, 17.11.2026; Bearbeitung: Marco Demarmels, 27.11.2026). Live unter `https://chandas.birchville.org/SanskritMetrik/`.
