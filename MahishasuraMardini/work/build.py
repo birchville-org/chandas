@@ -29,7 +29,7 @@ def validate(data: dict) -> None:
                 assert isinstance(val, str) and val.strip(), f'Strophe {idx}, Pāda {p_idx}: Feld "{key}" leer.'
                 assert not CYRILLIC_RE.search(val), f'Strophe {idx}, Pāda {p_idx}: Kyrillisches Zeichen in "{key}".'
         deva_num = str(idx).translate(DEVA_DIGITS)
-        assert deva_num in padas[3]['deva'], f'Strophe {idx}: Devanāgarī-Ziffer {deva_num} fehlt in Pāda 4.'
+        assert f'॥ {deva_num} ॥' in padas[3]['deva'], f'Strophe {idx}: Devanāgarī-Ziffer ॥ {deva_num} ॥ fehlt in Pāda 4.'
         assert f'॥ {idx} ॥' in padas[3]['iast'], f'Strophe {idx}: IAST-Nummer {idx} fehlt in Pāda 4.'
 
 
