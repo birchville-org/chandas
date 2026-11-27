@@ -1,0 +1,30 @@
+# Secrets & Credentials (Birchville Security Standard)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+*.credentials
+credentials.json
+.credentials.json
+oauth_creds.json
+client_secrets*.json
+id_rsa*
+id_ed25519*
+secrets.json
+
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# Subprojekt-Input (nur lokal)
+*/input/Original_iPhone/
+
+# Subprojekt-Zwischenverarbeitung (nur lokal)
+*/work/*.aup4*
+*/work/*.aiff
+*/work/editor/
