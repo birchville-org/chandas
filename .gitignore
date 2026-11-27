@@ -16,10 +16,11 @@ id_rsa*
 id_ed25519*
 secrets.json
 
-# macOS / Python
+# macOS / Python / Review-Status
 .DS_Store
 __pycache__/
 *.pyc
+.agents/review-status.json
 
 # Subprojekt-Input (nur lokal)
 */input/Original_iPhone/
