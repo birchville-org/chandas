@@ -28,7 +28,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp CNAME index.html _site/
+          cp index.html _site/
           cp SanskritMetrik/docs/birchville.css _site/birchville.css
           cp -R SanskritMetrik/docs/assets _site/assets
           cp SanskritMetrik/docs/assets/og-icon.png _site/og-icon.png
