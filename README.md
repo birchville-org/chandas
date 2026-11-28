@@ -6,7 +6,7 @@ Sammlung von Subprojekten zur Sanskrit-Metrik (*Chandas*) mit Audiosegmenten, ku
 
 - `index.html` und `.github/workflows/deploy.yml` bilden den Einstiegspunkt für GitHub Pages (`_site/` wird beim Workflow-Deploy aus `index.html`, gemeinsamen Assets und jedem `<Subprojekt>/docs/` unter `/<Subprojekt>/` zusammengestellt).
 - Jedes Subprojekt folgt einer einheitlichen 3-Ordner-Aufteilung:
-  - `input/` – Quell- und Masterdaten (bei `SanskritMetrik`: `segmente/`, `texte/`, `silben/`, `Marken_alle.txt`; bei `MahishasuraMardini`: `strophen.json` mit `title_deva`, `title_iast`, `subtitle_de`, `description_de`, `colophon` sowie `strophes[21]` × `padas[4]` mit `deva`/`iast`/`de`).
+  - `input/` – Quell- und Masterdaten (bei `SanskritMetrik`: `segmente/`, `texte/`, `silben/`, `Marken_alle.txt`; bei `MahishasuraMardini`: `strophen.json` mit `title_deva`, `title_iast`, `subtitle_de`, `description_de`, `source`, `colophon` sowie `strophes[21]` × `padas[4]` mit `deva`/`iast`/`de`).
   - `work/` – Analyse-, Editor- und Build-Skripte (`pitch.py`, `silbennoten.py`, `final.py` bzw. `build.py`) sowie HTML-Templates (`editor.html`, `final.html`).
   - `docs/` – Eigenständig auslieferbare, statische Publikationsseiten (`index.html`, `<metrum>.html`, `birchville.css`, optional subprojektspezifisches CSS wie `stotram.css`, `theme.js` für den Day/Night-Theme-Toggle, `assets/`, optional `audio/`) im Birchville-„Scholarly Synthesis“-Design (Light/Dark Mode, responsives Viewport-Layout, Brand- und Link-Preview-Meta-Tags). Die Editionsoberfläche ist bewusst einsprachig Deutsch (`de`).
 

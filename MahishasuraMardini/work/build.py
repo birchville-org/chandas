@@ -17,6 +17,10 @@ CYRILLIC_RE = re.compile(r'[\u0400-\u04FF]')
 
 def validate(data: dict) -> None:
     """Validates structure, completeness, numbering, and character integrity of strophen.json."""
+    src = data.get('source')
+    assert isinstance(src, dict), 'Feld "source" fehlt.'
+    assert isinstance(src.get('label'), str) and src['label'].strip(), 'Feld "source.label" leer.'
+    assert isinstance(src.get('url'), str) and src['url'].startswith('https://'), 'Feld "source.url" ungültig.'
     strophes = data.get('strophes')
     assert isinstance(strophes, list) and len(strophes) == 21, 'Es werden genau 21 Strophen erwartet.'
     for idx, strophe in enumerate(strophes, 1):
@@ -64,6 +68,7 @@ def main() -> None:
     )
     strophes_html = '\n'.join(render_strophe(s) for s in data['strophes'])
     col = data['colophon']
+    src = data['source']
 
     page = f'''<!DOCTYPE html>
 <html lang="de">
@@ -137,6 +142,7 @@ def main() -> None:
     <p class="iast" lang="sa-Latn">{html.escape(col['iast'])}</p>
     <p class="trans" lang="de">{html.escape(col['de'])}</p>
   </aside>
+  <p class="source-note">Quelle: <a href="{html.escape(src['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(src['label'])}</a></p>
 </main>
 <footer class="site-footer">Birchville Scholarly Synthesis · Mahiṣāsuramardini Stotram</footer>
 <script src="theme.js" defer></script>
