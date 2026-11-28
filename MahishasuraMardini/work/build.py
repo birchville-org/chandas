@@ -21,6 +21,12 @@ def validate(data: dict) -> None:
     assert isinstance(src, dict), 'Feld "source" fehlt.'
     assert isinstance(src.get('label'), str) and src['label'].strip(), 'Feld "source.label" leer.'
     assert isinstance(src.get('url'), str) and src['url'].startswith('https://'), 'Feld "source.url" ungültig.'
+    perfs = data.get('performances')
+    assert isinstance(perfs, list) and perfs, 'Feld "performances" fehlt oder ist leer.'
+    for p_idx, perf in enumerate(perfs, 1):
+        assert isinstance(perf, dict), f'Performance {p_idx}: Objekt erwartet.'
+        assert isinstance(perf.get('label'), str) and perf['label'].strip(), f'Performance {p_idx}: Feld "label" leer.'
+        assert isinstance(perf.get('url'), str) and perf['url'].startswith('https://'), f'Performance {p_idx}: Feld "url" ungültig.'
     strophes = data.get('strophes')
     assert isinstance(strophes, list) and len(strophes) == 21, 'Es werden genau 21 Strophen erwartet.'
     for idx, strophe in enumerate(strophes, 1):
@@ -69,6 +75,10 @@ def main() -> None:
     strophes_html = '\n'.join(render_strophe(s) for s in data['strophes'])
     col = data['colophon']
     src = data['source']
+    perfs_html = '\n'.join(
+        f'    <p><a href="{html.escape(p["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(p["label"])}</a></p>'
+        for p in data['performances']
+    )
 
     page = f'''<!DOCTYPE html>
 <html lang="de">
@@ -124,6 +134,10 @@ def main() -> None:
     <p class="stotram-iast" lang="sa-Latn">{html.escape(data['title_iast'])}</p>
     <p class="stotram-subtitle">{html.escape(data['subtitle_de'])}</p>
   </div>
+  <aside class="specials-box performance-box" aria-labelledby="beispiel-performance">
+    <h2 id="beispiel-performance">Beispiel-Performance</h2>
+{perfs_html}
+  </aside>
   <section class="controls-bar" aria-label="Anzeige und Navigation">
     <div class="layer-toggles" role="group" aria-label="Textebenen ein- oder ausblenden">
       <span class="controls-label">Ebenen:</span>
