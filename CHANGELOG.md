@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.1 (2026-11-29)
+
+### Performance & Rendering
+- Zuverlässiger Auto-Stopp am Strophenende im YouTube-Player (`MahishasuraMardini/work/build.py`, `docs/index.html`, `docs/en/index.html`): Umstellung auf `loadVideoById({ videoId, startSeconds, endSeconds: Math.ceil(end) })` als native Endbegrenzung sowie `hasPlayed`-Guard gegen vorzeitiges Abbrechen des 150-ms-Timers durch `PAUSED`-Ereignisse während Pufferung/Seek.
+
 ## v0.4.0 (2026-11-29)
 
 ### Datenintegrität & Kernfunktionen
