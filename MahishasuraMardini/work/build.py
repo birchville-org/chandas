@@ -236,6 +236,7 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
     pending = cb;
     if (loading) return;
     loading = true;
+    if (wrap) wrap.hidden = false;
     window.onYouTubeIframeAPIReady = function () {{
       player = new window.YT.Player('yt-player', {{
         host: 'https://www.youtube-nocookie.com',

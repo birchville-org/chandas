@@ -660,6 +660,7 @@
     pending = cb;
     if (loading) return;
     loading = true;
+    if (wrap) wrap.hidden = false;
     window.onYouTubeIframeAPIReady = function () {
       player = new window.YT.Player('yt-player', {
         host: 'https://www.youtube-nocookie.com',
