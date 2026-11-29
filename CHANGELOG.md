@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.4.0 (2026-11-29)
+
+### Datenintegrität & Kernfunktionen
+- Vollständige zweisprachige DE/EN-Edition aller 28 HTML-Seiten (`index.html` ↔ `en/index.html`, `SanskritMetrik/docs/en/` mit `texte_en.json` und englischen Notennamen `C, C♯, D, E♭ … B♭, B`, `MahishasuraMardini/docs/en/` mit englischen Übersetzungen aller 84 Pādas in `strophen.json`, `.lang-toggle`-Umschalter im Header).
+- YouTube-IFrame-Strophenplayer (`youtube-nocookie.com`) für `MahishasuraMardini/` mit 20 verifizierten Strophen-Zeitstempeln (Strophen 1–8 und 10–21; Strophe 9 in der Einspielung ausgelassen), direktem Strophenwechsel ohne Zwischenstopp (`enteredClip`/`clipToken`) sowie lokalem Zeitstempel-Werkzeug `MahishasuraMardini/work/timestamps.py` (Browser-Editor und Audacity-Import).
+- Quellenangabe (`HinduMirror`) und Beispiel-Performance-Box (`Rajalakshmee Sanjay – Aigiri Nandini`) auf `MahishasuraMardini/` sowie Präzisierung der Laghu/Guru-Notenlängen auf der Einstiegsseite von `SanskritMetrik/`.
+- Dokumentation in `README.md` auf die zweisprachige Ausgabe, die neuen Datenfelder und das Zeitstempel-Werkzeug aktualisiert.
+
+### Sicherheit & Sandbox
+- Lazy-Loading der YouTube-IFrame-API erst beim Klick über `youtube-nocookie.com`, Regex-Prüfung der `youtube_id` (`^[A-Za-z0-9_-]{11}$`), `https://`-Prüfung aller Quell-/Performance-URLs sowie Bereichsprüfung `0 <= start < end`.
+
+### Performance & Rendering
+- Gemeinsame Medien-, CSS-, JS- und Bild-Assets ohne Duplizierung zwischen `docs/` und `docs/en/`; vorzeitiges Einblenden von `#yt-player-wrap` vor Player-Initialisierung.
+
+### Struktur & Build
+- `.github/workflows/deploy.yml` um `en/` erweitert; lokale Test- und Pages-Simulation über alle 28 HTML-Seiten und relativen Links verifiziert.
+
 ## v0.3.0 (2026-11-27)
 
 ### Datenintegrität & Kernfunktionen
