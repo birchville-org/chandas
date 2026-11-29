@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){var m=null,q=matchMedia('(prefers-color-scheme: dark)');try{m=localStorage.getItem('bv-theme')}catch(e){}if(m!=='light'&&m!=='dark')m=null;var d=m?m==='dark':q.matches,r=document.documentElement;document.querySelector('meta[name="color-scheme"]').content=m||'light dark';r.classList.toggle('dark',d);if(m)r.dataset.theme=m})();
+</script>
+<title>Chandas – Sanskrit Metrics</title>
+<link rel="icon" type="image/png" href="../assets/birchville_logo.png">
+<link rel="apple-touch-icon" href="../assets/og-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chandas – Sanskrit Metrics">
+<meta property="og:image" content="https://docs.birchville.org/chandas/og-icon.png">
+<meta property="og:image:width" content="128">
+<meta property="og:image:height" content="128">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://docs.birchville.org/chandas/og-icon.png">
+<link rel="stylesheet" href="../birchville.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="./">
+      <img class="brand-logo" src="../assets/birchville_logo.png" alt="Birchville Crest" width="34" height="34">
+      <span>Chandas</span>
+    </a>
+    <div class="header-actions">
+      <nav aria-label="Portal">
+        <a class="nav-back" href="https://birchville.org/">← birchville.org</a>
+      </nav>
+      <a class="lang-toggle" href="../" hreflang="de" lang="de" aria-label="Auf Deutsch wechseln">DE</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme">
+        <span class="icon-light" aria-hidden="true">☾</span>
+        <span class="icon-dark" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="curation-banner">
+    <img src="../assets/birchville_logo.png" alt="" width="38" height="38">
+    <div>
+      <div class="curation-kicker">Birchville Scholarly Synthesis</div>
+      <div class="curation-title">Sanskrit Metrics and Classical Sanskrit Hymns</div>
+    </div>
+  </div>
+  <h1>Chandas</h1>
+  <p>Collection of curated subprojects on Sanskrit metrics and classical Sanskrit texts featuring audio recordings, SVG syllable notation, meter schemes, Devanāgarī, IAST, and English translations.</p>
+  <ol class="meter-list">
+    <li><a href="../SanskritMetrik/en/">Sanskrit Metrics</a><br>11 classical Sanskrit meters, sung by Prof. Anna Esposito (UZH, 17 Nov 2026)</li>
+    <li><a href="../MahishasuraMardini/en/">Mahiṣāsuramardini Stotram</a><br>Classical Sanskrit hymn to Goddess Durgā (21 stanzas in Devanāgarī, IAST, and English translation)</li>
+  </ol>
+</main>
+<footer class="site-footer">Birchville Scholarly Synthesis · chandas.birchville.org</footer>
+<script src="../theme.js" defer></script>
+</body>
+</html>

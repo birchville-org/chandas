@@ -2,7 +2,9 @@
   "title_deva": "॥ श्री महिषासुरमर्दिनि स्तोत्रम् ॥",
   "title_iast": "॥ śrī mahiṣāsuramardini stotram ॥",
   "subtitle_de": "Der erhabene Hymnus an die Bezwingerin des Dämons Mahiṣa",
+  "subtitle_en": "The Sublime Hymn to the Slayer of the Demon Mahiṣa",
   "description_de": "Mahiṣāsuramardini Stotram – Klassischer Sanskrit-Hymnus an die Göttin Durgā (21 Strophen)",
+  "description_en": "Mahiṣāsuramardini Stotram – Classical Sanskrit Hymn to Goddess Durgā (21 Stanzas)",
   "source": {
     "label": "HinduMirror – Aigiri Nandini Lyrics in English",
     "url": "https://hindumirror.com/aigiri-nandini-lyrics-in-english/"
@@ -10,212 +12,278 @@
   "performances": [
     {
       "label": "Rajalakshmee Sanjay – Aigiri Nandini (YouTube, Rajshri Soul)",
-      "url": "https://www.youtube.com/watch?v=442ewPgXHQ0"
+      "url": "https://www.youtube.com/watch?v=442ewPgXHQ0",
+      "youtube_id": "442ewPgXHQ0"
     }
   ],
   "colophon": {
     "deva": "॥ इति श्रीमहिषासुरमर्दिनिस्तोत्रं सम्पूर्णम् ॥",
     "iast": "॥ iti śrīmahiṣāsuramardinistotraṃ sampūrṇam ॥",
-    "de": "Hiermit ist der erhabene Hymnus an die Bezwingerin des Mahiṣa vollendet."
+    "de": "Hiermit ist der erhabene Hymnus an die Bezwingerin des Mahiṣa vollendet.",
+    "en": "Here ends the sublime hymn to the slayer of Mahiṣa."
   },
   "strophes": [
     {
       "number": 1,
+      "time": {
+        "start": 23.5,
+        "end": 66.3
+      },
       "padas": [
         {
           "deva": "अयि गिरिनन्दिनि नन्दितमेदिनि विश्वविनोदिनि नन्दिनुते",
           "iast": "ayi girinandini nanditamedini viśvavinodini nandinute",
-          "de": "O Tochter des Berges, die du die Erde erfreust, das All beglückst und von Nandin gepriesen wirst,"
+          "de": "O Tochter des Berges, die du die Erde erfreust, das All beglückst und von Nandin gepriesen wirst,",
+          "en": "O daughter of the mountain, who delight the earth, gladden the universe, and are praised by Nandin,"
         },
         {
           "deva": "गिरिवरविन्ध्यशिरोऽधिनिवासिनि विष्णुविलासिनि जिष्णुनुते।",
           "iast": "girivaravindhyaśiro’dhinivāsini viṣṇuvilāsini jiṣṇunute ।",
-          "de": "die du auf dem Gipfel des erhabenen Vindhya-Gebirges thronst, Viṣṇu erfreust und von Indra gepriesen wirst,"
+          "de": "die du auf dem Gipfel des erhabenen Vindhya-Gebirges thronst, Viṣṇu erfreust und von Indra gepriesen wirst,",
+          "en": "who dwell on the summit of the noble Vindhya mountain, delight Viṣṇu, and are praised by Indra,"
         },
         {
           "deva": "भगवति हे शितिकण्ठकुटुम्बिनि भूरिकुटुम्बिनि भूरिकृते",
           "iast": "bhagavati he śitikaṇṭhakuṭumbini bhūrikuṭumbini bhūrikṛte",
-          "de": "o Erhabene, Gefährtin des Blaukehligen (Śiva), Mutter einer großen Schar, die du Fülle erschaffst –"
+          "de": "o Erhabene, Gefährtin des Blaukehligen (Śiva), Mutter einer großen Schar, die du Fülle erschaffst –",
+          "en": "O Blessed One, consort of the blue-throated (Śiva), mother of a vast household, creator of abundance –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 1 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 2,
+      "time": {
+        "start": 67.5,
+        "end": 109.9
+      },
       "padas": [
         {
           "deva": "सुरवरवर्षिणि दुर्धरधर्षिणि दुर्मुखमर्षिणि हर्षरते",
           "iast": "suravaravarṣiṇi durdharadharṣiṇi durmukhamarṣiṇi harṣarate",
-          "de": "O du, die du den Göttern Segen regnest, die Unbezwingbaren überwindest, den Dämon Durmukha bezwingst und an der Freude Gefallen findest,"
+          "de": "O du, die du den Göttern Segen regnest, die Unbezwingbaren überwindest, den Dämon Durmukha bezwingst und an der Freude Gefallen findest,",
+          "en": "O you who shower blessings upon the best of gods, subdue the invincible, crush the demon Durmukha, and delight in joy,"
         },
         {
           "deva": "त्रिभुवनपोषिणि शङ्करतोषिणि किल्बिषमोषिणि घोषरते।",
           "iast": "tribhuvanapoṣiṇi śaṅkaratoṣiṇi kilbiṣamoṣiṇi ghoṣarate ।",
-          "de": "die du die drei Welten nährst, Śaṅkara erfreust, Sünden tilgst und dich am Schlachtruf erfreust,"
+          "de": "die du die drei Welten nährst, Śaṅkara erfreust, Sünden tilgst und dich am Schlachtruf erfreust,",
+          "en": "who nourish the three worlds, gladden Śaṅkara, destroy sins, and delight in the battle cry,"
         },
         {
           "deva": "दनुजनिरोषिणि दितिसुतरोषिणि दुर्मदशोषिणि सिन्धुसुते",
           "iast": "danujaniroṣiṇi ditisutaroṣiṇi durmadaśoṣiṇi sindhusute",
-          "de": "die du den Nachkommen Danus und den Söhnen Ditis zürnst, den Hochmut austrocknest, Tochter des Ozeans –"
+          "de": "die du den Nachkommen Danus und den Söhnen Ditis zürnst, den Hochmut austrocknest, Tochter des Ozeans –",
+          "en": "who are wrathful toward the descendants of Danu and the sons of Diti, who parch arrogance, daughter of the ocean –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ २ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 2 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 3,
+      "time": {
+        "start": 111.0,
+        "end": 153.0
+      },
       "padas": [
         {
           "deva": "अयि जगदम्ब मदम्ब कदम्ब वनप्रियवासिनि हासरते",
           "iast": "ayi jagadamba madamba kadamba vanapriyavāsini hāsarate",
-          "de": "O Weltenmutter, meine Mutter, die du gerne im Kadamba-Hain weilst und dich am Lachen erfreust,"
+          "de": "O Weltenmutter, meine Mutter, die du gerne im Kadamba-Hain weilst und dich am Lachen erfreust,",
+          "en": "O Mother of the world, my mother, who dwell gladly in the Kadamba grove and delight in laughter,"
         },
         {
           "deva": "शिखरि शिरोमणि तुङ्गहिमालय शृङ्गनिजालय मध्यगते।",
           "iast": "śikhari śiromaṇi tuṅgahimālaya śṛṅganijālaya madhyagate ।",
-          "de": "die du inmitten deiner Heimstatt auf dem Gipfel des hohen Himālaya, des Kronjuwels aller Berge, weilst,"
+          "de": "die du inmitten deiner Heimstatt auf dem Gipfel des hohen Himālaya, des Kronjuwels aller Berge, weilst,",
+          "en": "who abide within your own abode on the peak of the lofty Himālaya, crest-jewel of all mountains,"
         },
         {
           "deva": "मधुमधुरे मधुकैटभगञ्जिनि कैटभभञ्जिनि रासरते",
           "iast": "madhumadhure madhukaiṭabhagañjini kaiṭabhabhañjini rāsarate",
-          "de": "o Honigsüße, Bezwingerin von Madhu und Kaiṭabha, Vernichterin Kaiṭabhas, die du dich am Reigentanz erfreust –"
+          "de": "o Honigsüße, Bezwingerin von Madhu und Kaiṭabha, Vernichterin Kaiṭabhas, die du dich am Reigentanz erfreust –",
+          "en": "O honey-sweet one, crusher of Madhu and Kaiṭabha, destroyer of Kaiṭabha, who delight in the round dance –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ३ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 3 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 4,
+      "time": {
+        "start": 154.4,
+        "end": 196.6
+      },
       "padas": [
         {
           "deva": "अयि शतखण्ड विखण्डितरुण्ड वितुण्डितशुण्ड गजाधिपते",
           "iast": "ayi śatakhaṇḍa vikhaṇḍitaruṇḍa vituṇḍitaśuṇḍa gajādhipate",
-          "de": "O du, deren Elefantenfürst die Rümpfe in hundert Stücke reißt und die Rüssel der Feindeselefanten zerschmettert,"
+          "de": "O du, deren Elefantenfürst die Rümpfe in hundert Stücke reißt und die Rüssel der Feindeselefanten zerschmettert,",
+          "en": "O you whose lord of elephants shatters trunks into a hundred pieces and severs the trunks of enemy elephants,"
         },
         {
           "deva": "रिपुगजगण्ड विदारणचण्ड पराक्रमशुण्ड मृगाधिपते।",
           "iast": "ripugajagaṇḍa vidāraṇacaṇḍa parākramaśuṇḍa mṛgādhipate ।",
-          "de": "deren Löwenkönig mit ungestümer Kraft die Schläfen der feindlichen Elefanten zerfleischt,"
+          "de": "deren Löwenkönig mit ungestümer Kraft die Schläfen der feindlichen Elefanten zerfleischt,",
+          "en": "whose lion-king with fierce prowess tears apart the temples of opposing elephants,"
         },
         {
           "deva": "निजभुजदण्ड निपातितखण्ड विपातितमुण्ड भटाधिपते",
           "iast": "nijabhujadaṇḍa nipātitakhaṇḍa vipātitamuṇḍa bhaṭādhipate",
-          "de": "die du mit deinen eigenen mächtigen Armen die Glieder und Häupter der feindlichen Heerführer niederstreckst –"
+          "de": "die du mit deinen eigenen mächtigen Armen die Glieder und Häupter der feindlichen Heerführer niederstreckst –",
+          "en": "who with your own mighty arms strike down the limbs and heads of enemy commanders –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ४ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 4 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 5,
+      "time": {
+        "start": 197.9,
+        "end": 240.2
+      },
       "padas": [
         {
           "deva": "अयि रणदुर्मद शत्रुवधोदित दुर्धरनिर्जर शक्तिभृते",
           "iast": "ayi raṇadurmada śatruvadhodita durdharanirjara śaktibhṛte",
-          "de": "O du, die du zur Vernichtung der kampfwütigen Feinde die unaufhaltsame Kraft aller Götter in dir trägst,"
+          "de": "O du, die du zur Vernichtung der kampfwütigen Feinde die unaufhaltsame Kraft aller Götter in dir trägst,",
+          "en": "O you who bear the irresistible power of all the gods raised up to slay battle-frenzied foes,"
         },
         {
           "deva": "चतुरविचार धुरीणमहाशिव दूतकृत प्रमथाधिपते।",
           "iast": "caturavicāra dhurīṇamahāśiva dūtakṛta pramathādhipate ।",
-          "de": "die du den weisen, erhabenen Śiva, den Herrn der Pramaṭhas, als deinen Boten entsandt hast,"
+          "de": "die du den weisen, erhabenen Śiva, den Herrn der Pramaṭhas, als deinen Boten entsandt hast,",
+          "en": "who dispatched the wise, supreme Śiva, lord of the Pramathas, as your envoy,"
         },
         {
           "deva": "दुरितदुरीह दुराशयदुर्मति दानवदूत कृतान्तमते",
           "iast": "duritadurīha durāśayadurmati dānavadūta kṛtāntamate",
-          "de": "die du dem Boten der übelwollenden, verblendeten Dānavas das Verhängnis des Todesgottes bereitest –"
+          "de": "die du dem Boten der übelwollenden, verblendeten Dānavas das Verhängnis des Todesgottes bereitest –",
+          "en": "who bring the doom of Death upon the messenger of the malicious, deluded Dānavas –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ५ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 5 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 6,
+      "time": {
+        "start": 241.4,
+        "end": 283.3
+      },
       "padas": [
         {
           "deva": "अयि शरणागत वैरिवधुवर वीरवराभय दायकरे",
           "iast": "ayi śaraṇāgata vairivadhuvara vīravarābhaya dāyakare",
-          "de": "O du, die du den Schutz suchenden Frauen der Feinde sowie den edlen Helden Furchtlosigkeit gewährst,"
+          "de": "O du, die du den Schutz suchenden Frauen der Feinde sowie den edlen Helden Furchtlosigkeit gewährst,",
+          "en": "O you who grant fearlessness to the wives of foes seeking refuge as well as to noble heroes,"
         },
         {
           "deva": "त्रिभुवनमस्तक शूलविरोधि शिरोऽधिकृतामल शूलकरे।",
           "iast": "tribhuvanamastaka śūlavirodhi śiro’dhikṛtāmala śūlakare ।",
-          "de": "die du mit deinem makellosen Dreizack die Häupter derer durchbohrst, die den drei Welten Qual bereiten,"
+          "de": "die du mit deinem makellosen Dreizack die Häupter derer durchbohrst, die den drei Welten Qual bereiten,",
+          "en": "who pierce with your spotless trident the heads of those who torment the three worlds,"
         },
         {
           "deva": "दुमिदुमितामर धुन्दुभिनादमहोमुखरीकृत दिङ्मकरे",
           "iast": "dumidumitāmara dhundubhinādamahomukharīkṛta diṅmakare",
-          "de": "die du alle Himmelsrichtungen vom dröhnenden Klang der himmlischen Kesselpauken widerhallen lässt –"
+          "de": "die du alle Himmelsrichtungen vom dröhnenden Klang der himmlischen Kesselpauken widerhallen lässt –",
+          "en": "who make all directions resound with the booming beat of celestial kettledrums –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ६ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 6 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 7,
+      "time": {
+        "start": 284.8,
+        "end": 327.0
+      },
       "padas": [
         {
           "deva": "अयि निजहुङ्कृति मात्रनिराकृत धूम्रविलोचन धूम्रशते",
           "iast": "ayi nijahuṅkṛti mātranirākṛta dhūmravilocana dhūmraśate",
-          "de": "O du, die du allein durch deinen Kampfschrei „Huṃ“ Dhūmralocana samt seinen Hunderten zu Rauch verweht hast,"
+          "de": "O du, die du allein durch deinen Kampfschrei „Huṃ“ Dhūmralocana samt seinen Hunderten zu Rauch verweht hast,",
+          "en": "O you who by your mere war-cry “Huṃ” reduced Dhūmralocana and his hundreds to smoke,"
         },
         {
           "deva": "समरविशोषित शोणितबीज समुद्भवशोणित बीजलते।",
           "iast": "samaraviśoṣita śoṇitabīja samudbhavaśoṇita bījalate ।",
-          "de": "die du in der Schlacht Raktabīja und die aus seinen Blutstropfen entsprossenen Dämonenscharen ausgetrocknet hast,"
+          "de": "die du in der Schlacht Raktabīja und die aus seinen Blutstropfen entsprossenen Dämonenscharen ausgetrocknet hast,",
+          "en": "who in battle dried up Raktabīja and the demon-vines sprung from his drops of blood,"
         },
         {
           "deva": "शिवशिवशुम्भ निशुम्भमहाहव तर्पितभूत पिशाचरते",
           "iast": "śivaśivaśumbha niśumbhamahāhava tarpitabhūta piśācarate",
-          "de": "die du in der großen Schlacht gegen Śumbha und Niśumbha die Geister und Piśācas gesättigt hast –"
+          "de": "die du in der großen Schlacht gegen Śumbha und Niśumbha die Geister und Piśācas gesättigt hast –",
+          "en": "who in the great battle against Śumbha and Niśumbha satiated the spirits and Piśācas –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ७ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 7 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 8,
+      "time": {
+        "start": 328.2,
+        "end": 370.6
+      },
       "padas": [
         {
           "deva": "धनुरनुषङ्ग रणक्षणसङ्ग परिस्फुरदङ्ग नटत्कटके",
           "iast": "dhanuranuṣaṅga raṇakṣaṇasaṅga parisphuradaṅga naṭatkaṭake",
-          "de": "O du, deren Armreifen im Augenblick des Kampfes mit dem Bogen an deinen strahlenden Gliedern tanzen,"
+          "de": "O du, deren Armreifen im Augenblick des Kampfes mit dem Bogen an deinen strahlenden Gliedern tanzen,",
+          "en": "O you whose armlets dance upon your radiant limbs in the moment of battle with the bow,"
         },
         {
           "deva": "कनकपिशङ्ग पृषत्कनिषङ्ग रसद्भटशृङ्ग हताबटुके।",
           "iast": "kanakapiśaṅga pṛṣatkaniṣaṅga rasadbhaṭaśṛṅga hatābaṭuke ।",
-          "de": "die du mit goldglänzenden Pfeilen aus deinem Köcher die tosenden Kriegerhorden niederstreckst,"
+          "de": "die du mit goldglänzenden Pfeilen aus deinem Köcher die tosenden Kriegerhorden niederstreckst,",
+          "en": "who with golden-gleaming arrows from your quiver strike down the roaring warrior hosts,"
         },
         {
           "deva": "कृतचतुरङ्ग बलक्षितिरङ्ग घटद्बहुरङ्ग रटद्बटुके",
           "iast": "kṛtacaturaṅga balakṣitiraṅga ghaṭadbahuraṅga raṭadbaṭuke",
-          "de": "die du das Schlachtfeld der viergliedrigen Heere zu einem vielgestaltigen, dröhnenden Schauplatz machst –"
+          "de": "die du das Schlachtfeld der viergliedrigen Heere zu einem vielgestaltigen, dröhnenden Schauplatz machst –",
+          "en": "who turn the battlefield of the fourfold armies into a manifold, thunderous arena –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ८ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 8 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
@@ -225,297 +293,389 @@
         {
           "deva": "सुरललना ततथेयि तथेयि कृताभिनयोदर नृत्यरते",
           "iast": "suralalanā tatatheyi tatheyi kṛtābhinayodara nṛtyarate",
-          "de": "O du, die du dich am anmutigen Tanz der Himmelsjungfrauen zu den Silben „tatatheyi tatheyi“ erfreust,"
+          "de": "O du, die du dich am anmutigen Tanz der Himmelsjungfrauen zu den Silben „tatatheyi tatheyi“ erfreust,",
+          "en": "O you who delight in the graceful dance of the celestial maidens to the syllables “tatatheyi tatheyi”,"
         },
         {
           "deva": "कृत कुकुथः कुकुथो गडदादिकताल कुतूहल गानरते।",
           "iast": "kṛta kukuthaḥ kukutho gaḍadādikatāla kutūhala gānarate ।",
-          "de": "die du dich am schwungvollen Gesang zu den Rhythmen „kukuthaḥ kukutho gaḍada“ erfreust,"
+          "de": "die du dich am schwungvollen Gesang zu den Rhythmen „kukuthaḥ kukutho gaḍada“ erfreust,",
+          "en": "who delight in the spirited singing to the rhythms “kukuthaḥ kukutho gaḍada”,"
         },
         {
           "deva": "धुधुकुट धुक्कुट धिंधिमित ध्वनि धीर मृदंग निनादरते",
           "iast": "dhudhukuṭa dhukkuṭa dhiṃdhimita dhvani dhīra mṛdaṃga ninādarate",
-          "de": "die du dich am tiefen Klang der Mṛdaṅga-Trommel mit den Schlägen „dhudhukuṭa dhukkuṭa dhiṃdhimita“ erfreust –"
+          "de": "die du dich am tiefen Klang der Mṛdaṅga-Trommel mit den Schlägen „dhudhukuṭa dhukkuṭa dhiṃdhimita“ erfreust –",
+          "en": "who delight in the deep resonance of the mṛdaṅga drum with the beats “dhudhukuṭa dhukkuṭa dhiṃdhimita” –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ९ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 9 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 10,
+      "time": {
+        "start": 371.7,
+        "end": 413.8
+      },
       "padas": [
         {
           "deva": "जय जय जप्य जयेजयशब्द परस्तुति तत्परविश्वनुते",
           "iast": "jaya jaya japya jayejayaśabda parastuti tatparaviśvanute",
-          "de": "O du, die du von der ganzen Welt mit eifrigen Lobgesängen und den Rufen „Sieg, o Sieg!“ gepriesen wirst,"
+          "de": "O du, die du von der ganzen Welt mit eifrigen Lobgesängen und den Rufen „Sieg, o Sieg!“ gepriesen wirst,",
+          "en": "O you who are praised by the whole world eager to chant victory hymns and cries of “Victory, O victory!”,"
         },
         {
           "deva": "झणझणझिञ्झिमि झिङ्कृत नूपुरशिञ्जितमोहित भूतपते।",
           "iast": "jhaṇajhaṇajhiñjhimi jhiṅkṛta nūpuraśiñjitamohita bhūtapate ।",
-          "de": "die du den Herrn der Wesen (Śiva) mit dem hellen Klingeln „jhaṇajhaṇa jhiñjhimi“ deiner Fußreifen bezauberst,"
+          "de": "die du den Herrn der Wesen (Śiva) mit dem hellen Klingeln „jhaṇajhaṇa jhiñjhimi“ deiner Fußreifen bezauberst,",
+          "en": "who enchant the Lord of beings (Śiva) with the bright jingling “jhaṇajhaṇa jhiñjhimi” of your anklets,"
         },
         {
           "deva": "नटित नटार्ध नटी नट नायक नाटितनाट्य सुगानरते",
           "iast": "naṭita naṭārdha naṭī naṭa nāyaka nāṭitanāṭya sugānarate",
-          "de": "die du als Tanzende die Hälfte des großen Tänzers (Ardhanārīśvara) bildest und dich an Tanz und Gesang erfreust –"
+          "de": "die du als Tanzende die Hälfte des großen Tänzers (Ardhanārīśvara) bildest und dich an Tanz und Gesang erfreust –",
+          "en": "who as the dancer form half of the great Dancer (Ardhanārīśvara) and delight in dance and song –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १० ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 10 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 11,
+      "time": {
+        "start": 415.1,
+        "end": 457.3
+      },
       "padas": [
         {
           "deva": "अयि सुमनःसुमनःसुमनः सुमनःसुमनोहरकान्तियुते",
           "iast": "ayi sumanaḥsumanaḥsumanaḥ sumanaḥsumanoharakāntiyute",
-          "de": "O du, die du einen herzgewinnenden Liebreiz besitzt, der die Herzen der Götter und Weisen entzückt,"
+          "de": "O du, die du einen herzgewinnenden Liebreiz besitzt, der die Herzen der Götter und Weisen entzückt,",
+          "en": "O you who possess a heart-captivating loveliness that delights the minds of gods and sages,"
         },
         {
           "deva": "श्रितरजनी रजनीरजनी रजनीरजनी करवक्त्रवृते।",
           "iast": "śritarajanī rajanīrajanī rajanīrajanī karavaktravṛte ।",
-          "de": "deren Antlitz dem strahlenden Mond gleicht, der die Nacht erhellt,"
+          "de": "deren Antlitz dem strahlenden Mond gleicht, der die Nacht erhellt,",
+          "en": "whose face resembles the radiant moon that illuminates the night,"
         },
         {
           "deva": "सुनयनविभ्रमर भ्रमरभ्रमर भ्रमरभ्रमराधिपते",
           "iast": "sunayanavibhramara bhramarabhramara bhramarabhramarādhipate",
-          "de": "deren anmutig spielende Augen von Bienen umschwärmten Lotosblüten gleichen, Herrin der Bienen –"
+          "de": "deren anmutig spielende Augen von Bienen umschwärmten Lotosblüten gleichen, Herrin der Bienen –",
+          "en": "whose playfully glancing eyes are like lotus blossoms circled by bees, O mistress of the bees –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ११ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 11 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 12,
+      "time": {
+        "start": 458.6,
+        "end": 500.9
+      },
       "padas": [
         {
           "deva": "सहितमहाहव मल्लमतल्लिक मल्लितरल्लक मल्लरते",
           "iast": "sahitamahāhava mallamatallika mallitarallaka mallarate",
-          "de": "O du, die du im großen Kampf den Wettstreit mit den mächtigsten Ringern und Helden liebst,"
+          "de": "O du, die du im großen Kampf den Wettstreit mit den mächtigsten Ringern und Helden liebst,",
+          "en": "O you who in great combat relish the contest with the mightiest wrestlers and heroes,"
         },
         {
           "deva": "विरचितवल्लिक पल्लिकमल्लिक झिल्लिकभिल्लिक वर्गवृते।",
           "iast": "viracitavallika pallikamallika jhillikabhillika vargavṛte ।",
-          "de": "die du in den Lauben von Jasminranken von den Scharen der Berg- und Waldbewohner umgeben bist,"
+          "de": "die du in den Lauben von Jasminranken von den Scharen der Berg- und Waldbewohner umgeben bist,",
+          "en": "who in bowers of jasmine creepers are surrounded by hosts of mountain and forest dwellers,"
         },
         {
           "deva": "शितकृतफुल्ल समुल्लसितारुण तल्लजपल्लव सल्ललिते",
           "iast": "śitakṛtaphulla samullasitāruṇa tallajapallava sallalite",
-          "de": "die du in deiner Anmut frisch erblühten, zart schimmernden roten Blütenknospen gleichst –"
+          "de": "die du in deiner Anmut frisch erblühten, zart schimmernden roten Blütenknospen gleichst –",
+          "en": "who in your grace resemble freshly opened, softly glowing red flower buds –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १२ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 12 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 13,
+      "time": {
+        "start": 502.1,
+        "end": 544.1
+      },
       "padas": [
         {
           "deva": "अविरलगण्ड गलन्मदमेदुर मत्तमतङ्गज राजपते",
           "iast": "aviralagaṇḍa galanmadamedura mattamataṅgaja rājapate",
-          "de": "O Herrin der gewaltigen Elefanten, deren Schläfen unaufhörlich von Brunstsaft überströmen,"
+          "de": "O Herrin der gewaltigen Elefanten, deren Schläfen unaufhörlich von Brunstsaft überströmen,",
+          "en": "O mistress of mighty elephants whose temples ceaselessly stream with rutting ichor,"
         },
         {
           "deva": "त्रिभुवनभूषण भूतकलानिधि रूपपयोनिधि राजसुते।",
           "iast": "tribhuvanabhūṣaṇa bhūtakalānidhi rūpapayonidhi rājasute ।",
-          "de": "o Königstochter, Schmuck der drei Welten, Schatzkammer aller Künste und Ozean der Schönheit,"
+          "de": "o Königstochter, Schmuck der drei Welten, Schatzkammer aller Künste und Ozean der Schönheit,",
+          "en": "O king's daughter, ornament of the three worlds, treasury of all arts and ocean of beauty,"
         },
         {
           "deva": "अयि सुदतीजन लालसमानस मोहन मन्मथराजसुते",
           "iast": "ayi sudatījana lālasamānasa mohana manmatharājasute",
-          "de": "o Tochter des Bergkönigs, die du selbst die Herzen der Schönsten und des Liebesgottes bezauberst –"
+          "de": "o Tochter des Bergkönigs, die du selbst die Herzen der Schönsten und des Liebesgottes bezauberst –",
+          "en": "O daughter of the mountain king, who captivate the hearts even of the fairest maidens and of the god of love –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १३ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 13 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 14,
+      "time": {
+        "start": 545.5,
+        "end": 587.7
+      },
       "padas": [
         {
           "deva": "कमलदलामल कोमलकान्ति कलाकलितामल भाललते",
           "iast": "kamaladalāmala komalakānti kalākalitāmala bhālalate",
-          "de": "O du, deren makellose Stirn den zarten Glanz eines reinen Lotosblattes und der Mondsichel trägt,"
+          "de": "O du, deren makellose Stirn den zarten Glanz eines reinen Lotosblattes und der Mondsichel trägt,",
+          "en": "O you whose spotless brow bears the tender radiance of a pure lotus petal and the crescent moon,"
         },
         {
           "deva": "सकलविलास कलानिलयक्रम केलिचलत्कल हंसकुले।",
           "iast": "sakalavilāsa kalānilayakrama kelicalatkala haṃsakule ।",
-          "de": "deren anmutiger Gang dem spielerischen Schreiten einer Schar edler Schwäne gleicht,"
+          "de": "deren anmutiger Gang dem spielerischen Schreiten einer Schar edler Schwäne gleicht,",
+          "en": "whose graceful gait resembles the playful gliding of a flock of noble swans,"
         },
         {
           "deva": "अलिकुलसङ्कुल कुवलयमण्डल मौलिमिलद्बकुलालिकुले",
           "iast": "alikulasaṅkula kuvalayamaṇḍala maulimiladbakulālikule",
-          "de": "deren Locken von Bienenschwärmen umspielt werden, die um blaue Lotos- und Bakula-Blüten kreisen –"
+          "de": "deren Locken von Bienenschwärmen umspielt werden, die um blaue Lotos- und Bakula-Blüten kreisen –",
+          "en": "whose locks are circled by swarms of bees hovering around blue lotuses and bakula blossoms –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १४ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 14 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 15,
+      "time": {
+        "start": 588.9,
+        "end": 631.3
+      },
       "padas": [
         {
           "deva": "करमुरलीरव वीजितकूजित लज्जितकोकिल मञ्जुमते",
           "iast": "karamuralīrava vījitakūjita lajjitakokila mañjumate",
-          "de": "O Liebliche, deren Flötenspiel den Gesang des Kuckucks beschämt und übertrifft,"
+          "de": "O Liebliche, deren Flötenspiel den Gesang des Kuckucks beschämt und übertrifft,",
+          "en": "O lovely one, whose flute-playing puts to shame and surpasses the song of the cuckoo,"
         },
         {
           "deva": "मिलितपुलिन्द मनोहरगुञ्जित रञ्जितशैल निकुञ्जगते।",
           "iast": "militapulinda manoharaguñjita rañjitaśaila nikuñjagate ।",
-          "de": "die du in den Bergeshainen weilst, die vom lieblichen Gesang der versammelten Waldvölker erfüllt sind,"
+          "de": "die du in den Bergeshainen weilst, die vom lieblichen Gesang der versammelten Waldvölker erfüllt sind,",
+          "en": "who dwell in the mountain groves filled with the sweet singing of the gathered forest tribes,"
         },
         {
           "deva": "निजगुणभूत महाशबरीगण सद्गुणसम्भृत केलितले",
           "iast": "nijaguṇabhūta mahāśabarīgaṇa sadguṇasambhṛta kelitale",
-          "de": "die du auf deinen Spielplätzen von den tugendreichen Scharen der Śabara-Frauen umgeben bist –"
+          "de": "die du auf deinen Spielplätzen von den tugendreichen Scharen der Śabara-Frauen umgeben bist –",
+          "en": "who on your playgrounds are surrounded by the virtuous throngs of Śabara women –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १५ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 15 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 16,
+      "time": {
+        "start": 632.4,
+        "end": 674.4
+      },
       "padas": [
         {
           "deva": "कटितटपीत दुकूलविचित्र मयूखतिरस्कृत चन्द्ररुचे",
           "iast": "kaṭitaṭapīta dukūlavicitra mayūkhatiraskṛta candraruce",
-          "de": "O du, deren schimmerndes gelbes Seidengewand um die Hüften den Glanz des Mondes überstrahlt,"
+          "de": "O du, deren schimmerndes gelbes Seidengewand um die Hüften den Glanz des Mondes überstrahlt,",
+          "en": "O you whose shimmering yellow silk garment about the hips outshines the radiance of the moon,"
         },
         {
           "deva": "प्रणतसुरासुर मौलिमणिस्फुर दंशुलसन्नख चन्द्ररुचे।",
           "iast": "praṇatasurāsura maulimaṇisphura daṃśulasannakha candraruce ।",
-          "de": "deren Zehennägel wie Monde im Widerschein der Kronjuwelen der sich verneigenden Götter und Dämonen funkeln,"
+          "de": "deren Zehennägel wie Monde im Widerschein der Kronjuwelen der sich verneigenden Götter und Dämonen funkeln,",
+          "en": "whose toenails sparkle like moons in the reflection of the crown jewels of bowing gods and demons,"
         },
         {
           "deva": "जितकनकाचल मौलिमदोर्जित निर्भरकुञ्जर कुम्भकुचे",
           "iast": "jitakanakācala maulimadorjita nirbharakuñjara kumbhakuce",
-          "de": "deren volle Brüste den Gipfel des goldenen Berges Meru und die Stirnwölbung stolzer Elefanten übertreffen –"
+          "de": "deren volle Brüste den Gipfel des goldenen Berges Meru und die Stirnwölbung stolzer Elefanten übertreffen –",
+          "en": "whose full breasts surpass the peak of golden Mount Meru and the rounded brow of proud elephants –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १६ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 16 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 17,
+      "time": {
+        "start": 675.8,
+        "end": 718.0
+      },
       "padas": [
         {
           "deva": "विजितसहस्रकरैक सहस्रकरैक सहस्रकरैकनुते",
           "iast": "vijitasahasrakaraika sahasrakaraika sahasrakaraikanute",
-          "de": "O du, die du tausend Sonnen überstrahlst und von der tausendstrahligen Sonne selbst gepriesen wirst,"
+          "de": "O du, die du tausend Sonnen überstrahlst und von der tausendstrahligen Sonne selbst gepriesen wirst,",
+          "en": "O you who outshine a thousand suns and are praised by the thousand-rayed sun itself,"
         },
         {
           "deva": "कृतसुरतारक सङ्गरतारक सङ्गरतारक सूनुसुते।",
           "iast": "kṛtasuratāraka saṅgaratāraka saṅgaratāraka sūnusute ।",
-          "de": "die du die Götter im Kampf gegen Tāraka errettet hast, Mutter Skandas, des Bezwingers des Dämons Tāraka,"
+          "de": "die du die Götter im Kampf gegen Tāraka errettet hast, Mutter Skandas, des Bezwingers des Dämons Tāraka,",
+          "en": "who saved the gods in the war against Tāraka, mother of Skanda, the slayer of the demon Tāraka,"
         },
         {
           "deva": "सुरथसमाधि समानसमाधि समाधिसमाधि सुजातरते",
           "iast": "surathasamādhi samānasamādhi samādhisamādhi sujātarate",
-          "de": "die du König Suratha und den Kaufmann Samādhi in tiefer Versenkung gesegnet hast –"
+          "de": "die du König Suratha und den Kaufmann Samādhi in tiefer Versenkung gesegnet hast –",
+          "en": "who blessed King Suratha and the merchant Samādhi in deep contemplation –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १७ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 17 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 18,
+      "time": {
+        "start": 719.3,
+        "end": 761.7
+      },
       "padas": [
         {
           "deva": "पदकमलं करुणानिलये वरिवस्यति योऽनुदिनं सुशिवे",
           "iast": "padakamalaṃ karuṇānilaye varivasyati yo’nudinaṃ suśive",
-          "de": "O Hort des Erbarmens, Allgütige, wer deine Lotosfüße Tag für Tag hingebungsvoll verehrt,"
+          "de": "O Hort des Erbarmens, Allgütige, wer deine Lotosfüße Tag für Tag hingebungsvoll verehrt,",
+          "en": "O abode of compassion, all-auspicious one, whoever devotedly worships your lotus feet day after day,"
         },
         {
           "deva": "अयि कमले कमलानिलये कमलानिलयः स कथं न भवेत्।",
           "iast": "ayi kamale kamalānilaye kamalānilayaḥ sa kathaṃ na bhavet ।",
-          "de": "o Lotosgleiche, Wohnstatt der Glücksgöttin Kamalā, wie sollte der nicht selbst zur Wohnstatt des Glücks werden?"
+          "de": "o Lotosgleiche, Wohnstatt der Glücksgöttin Kamalā, wie sollte der nicht selbst zur Wohnstatt des Glücks werden?",
+          "en": "O lotus-like one, dwelling of the goddess of fortune Kamalā, how could such a one fail to become an abode of fortune himself?"
         },
         {
           "deva": "तव पदमेव परम्पदमित्यनुशीलयतो मम किं न शिवे",
           "iast": "tava padameva parampadamityanuśīlayato mama kiṃ na śive",
-          "de": "Was fehlt mir noch, o Segensreiche, wenn ich einzig deine Füße als das höchste Ziel verehre?"
+          "de": "Was fehlt mir noch, o Segensreiche, wenn ich einzig deine Füße als das höchste Ziel verehre?",
+          "en": "What else could I lack, O auspicious one, when I venerate your feet alone as the highest goal?"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १८ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 18 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 19,
+      "time": {
+        "start": 762.7,
+        "end": 804.7
+      },
       "padas": [
         {
           "deva": "कनकलसत्कलसिन्धुजलैरनुषिञ्चति तेगुणरङ्गभुवम्",
           "iast": "kanakalasatkalasindhujalairanuṣiñcati teguṇaraṅgabhuvam",
-          "de": "Wer den Schauplatz deiner Tugenden mit dem heiligen Wasser aus goldenen Krügen benetzt,"
+          "de": "Wer den Schauplatz deiner Tugenden mit dem heiligen Wasser aus goldenen Krügen benetzt,",
+          "en": "Whoever sprinkles the stage of your virtues with sacred water from golden pitchers,"
         },
         {
           "deva": "भजति स किं न शचीकुचकुम्भतटीपरिरम्भसुखानुभवम्।",
           "iast": "bhajati sa kiṃ na śacīkucakumbhataṭīparirambhasukhānubhavam ।",
-          "de": "erlangt der nicht selbst die himmlische Wonne Indras in den Armen Śacīs?"
+          "de": "erlangt der nicht selbst die himmlische Wonne Indras in den Armen Śacīs?",
+          "en": "does he not attain the heavenly bliss of Indra in the embrace of Śacī?"
         },
         {
           "deva": "तव चरणं शरणं करवाणि नतामरवाणि निवासि शिवम्",
           "iast": "tava caraṇaṃ śaraṇaṃ karavāṇi natāmaravāṇi nivāsi śivam",
-          "de": "Zu deinen Füßen nehme ich Zuflucht, die du von den Unsterblichen gepriesen wirst und im Heilvollen wohnst –"
+          "de": "Zu deinen Füßen nehme ich Zuflucht, die du von den Unsterblichen gepriesen wirst und im Heilvollen wohnst –",
+          "en": "In your feet I take refuge, O you praised by the immortals, abiding in auspiciousness –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १९ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 19 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
     {
       "number": 20,
+      "time": {
+        "start": 806.2,
+        "end": 848.4
+      },
       "padas": [
         {
           "deva": "तव विमलेन्दुकुलं वदनेन्दुमलं सकलं ननु कूलयते",
           "iast": "tava vimalendukulaṃ vadanendumalaṃ sakalaṃ nanu kūlayate",
-          "de": "Dein makelloses Mondantlitz überstrahlt wahrlich den gesamten Glanz aller reinen Monde;"
+          "de": "Dein makelloses Mondantlitz überstrahlt wahrlich den gesamten Glanz aller reinen Monde;",
+          "en": "Your spotless moon-like face truly outshines the entire splendor of all pure moons;"
         },
         {
           "deva": "किमु पुरुहूतपुरीन्दुमुखी सुमुखीभिरसौ विमुखीक्रियते।",
           "iast": "kimu puruhūtapurīndumukhī sumukhībhirasau vimukhīkriyate ।",
-          "de": "wie könnten da die mondgesichtigen Schönen von Indras Himmelspalast sich davon abwenden?"
+          "de": "wie könnten da die mondgesichtigen Schönen von Indras Himmelspalast sich davon abwenden?",
+          "en": "how could the moon-faced beauties of Indra's celestial city turn away from it?"
         },
         {
           "deva": "मम तु मतं शिवनामधने भवती कृपया किमुत क्रियते",
           "iast": "mama tu mataṃ śivanāmadhane bhavatī kṛpayā kimuta kriyate",
-          "de": "Ich aber weiß, o du, deren Reichtum der Name Śivas ist: Was vermag deine Gnade nicht zu vollbringen!"
+          "de": "Ich aber weiß, o du, deren Reichtum der Name Śivas ist: Was vermag deine Gnade nicht zu vollbringen!",
+          "en": "Yet this I know, O you whose wealth is the name of Śiva: what can your grace not accomplish!"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ २० ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 20 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
       ]
     },
@@ -525,24 +685,32 @@
         {
           "deva": "अयि मयि दीन दयालुतया कृपयैव त्वया भवितव्यमुमे",
           "iast": "ayi mayi dīna dayālutayā kṛpayaiva tvayā bhavitavyamume",
-          "de": "O Umā, aus Mitgefühl mit mir Bedürftigem mögest du mir allein aus Gnade gewogen sein;"
+          "de": "O Umā, aus Mitgefühl mit mir Bedürftigem mögest du mir allein aus Gnade gewogen sein;",
+          "en": "O Umā, out of compassion for me in my distress, may you be gracious to me out of pure mercy alone;"
         },
         {
           "deva": "अयि जगतो जननी कृपयासि यथासि तथानुमितासिरते।",
           "iast": "ayi jagato jananī kṛpayāsi yathāsi tathānumitāsirate ।",
-          "de": "o Mutter der Welt, wie du voller Gnade bist, so wirst du als die Gnädige erkannt;"
+          "de": "o Mutter der Welt, wie du voller Gnade bist, so wirst du als die Gnädige erkannt;",
+          "en": "O mother of the world, just as you are full of grace, so are you known as the gracious one;"
         },
         {
           "deva": "यदुचितमत्र भवत्युररीकुरुतादुरुतापमपाकुरुते",
           "iast": "yaducitamatra bhavatyurarīkurutādurutāpamapākurute",
-          "de": "was hier geziemt, das mögest du annehmen und alles schwere Leid hinwegnehmen –"
+          "de": "was hier geziemt, das mögest du annehmen und alles schwere Leid hinwegnehmen –",
+          "en": "whatever is fitting here, please accept it and take away all heavy sorrow –"
         },
         {
           "deva": "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ २१ ॥",
           "iast": "jaya jaya he mahiṣāsuramardini ramyakapardini śailasute ॥ 21 ॥",
-          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!"
+          "de": "Sieg, o Sieg dir, Bezwingerin des Mahiṣāsura, du mit den lieblichen Haarflechten, Tochter des Berges!",
+          "en": "victory, victory to you, slayer of Mahiṣāsura, you with the lovely braided locks, daughter of the mountain!"
         }
-      ]
+      ],
+      "time": {
+        "start": 849.6,
+        "end": 891.2
+      }
     }
   ]
 }

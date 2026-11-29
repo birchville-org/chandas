@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Statischer HTML-Build für das Subprojekt MahishasuraMardini.
-Liest ../input/strophen.json, validiert alle 21 Strophen und erzeugt ../docs/index.html."""
+"""Statischer HTML-Build für das Subprojekt MahishasuraMardini (DE + EN).
+Liest ../input/strophen.json, validiert alle 21 Strophen und erzeugt ../docs/index.html sowie ../docs/en/index.html."""
 import html
 import json
 import os
@@ -9,32 +9,119 @@ import re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 INPUT_PATH = os.path.join('..', 'input', 'strophen.json')
-OUTPUT_PATH = os.path.join('..', 'docs', 'index.html')
 
 DEVA_DIGITS = str.maketrans('0123456789', '०१२३४५६७८९')
 CYRILLIC_RE = re.compile(r'[\u0400-\u04FF]')
+YOUTUBE_ID_RE = re.compile(r'^[A-Za-z0-9_-]{11}$')
+
+LANG_CFG = {
+    'de': dict(
+        out_path=os.path.join('..', 'docs', 'index.html'),
+        prefix='',
+        title='Mahiṣāsuramardini Stotram – Chandas',
+        brand='Mahiṣāsuramardini Stotram',
+        crest_alt='Birchville Wappen',
+        breadcrumb_aria='Brotkrümel',
+        root_href='../',
+        lang_href='en/',
+        lang_code='EN',
+        lang_attr='en',
+        lang_aria='Switch to English',
+        theme_label='Zwischen heller und dunkler Ansicht wechseln',
+        controls_aria='Anzeige und Navigation',
+        layers_aria='Textebenen ein- oder ausblenden',
+        layers_label='Ebenen:',
+        trans_btn='Deutsch',
+        strophe_nav_aria='Strophen-Schnellnavigation',
+        strophe_label='Strophe:',
+        strophe_word='Strophe',
+        perf_title='Beispiel-Performance',
+        source_label='Quelle:',
+        colophon_aria='Schlussformel',
+        play_label='▶ Abspielen',
+        stop_label='■ Stopp',
+        play_aria_tmpl='Strophe {num} abspielen',
+        footer='Birchville Scholarly Synthesis · Mahiṣāsuramardini Stotram',
+        desc_key='description_de',
+        sub_key='subtitle_de',
+        trans_key='de',
+    ),
+    'en': dict(
+        out_path=os.path.join('..', 'docs', 'en', 'index.html'),
+        prefix='../',
+        title='Mahiṣāsuramardini Stotram – Chandas',
+        brand='Mahiṣāsuramardini Stotram',
+        crest_alt='Birchville Crest',
+        breadcrumb_aria='Breadcrumb',
+        root_href='../../en/',
+        lang_href='../',
+        lang_code='DE',
+        lang_attr='de',
+        lang_aria='Auf Deutsch wechseln',
+        theme_label='Toggle light and dark theme',
+        controls_aria='Display and Navigation',
+        layers_aria='Show or hide text layers',
+        layers_label='Layers:',
+        trans_btn='English',
+        strophe_nav_aria='Stanza quick navigation',
+        strophe_label='Stanza:',
+        strophe_word='Stanza',
+        perf_title='Example Performance',
+        source_label='Source:',
+        colophon_aria='Closing formula',
+        play_label='▶ Play',
+        stop_label='■ Stop',
+        play_aria_tmpl='Play stanza {num}',
+        footer='Birchville Scholarly Synthesis · Mahiṣāsuramardini Stotram',
+        desc_key='description_en',
+        sub_key='subtitle_en',
+        trans_key='en',
+    ),
+}
 
 
 def validate(data: dict) -> None:
     """Validates structure, completeness, numbering, and character integrity of strophen.json."""
+    for key in ('subtitle_de', 'subtitle_en', 'description_de', 'description_en'):
+        val = data.get(key, '')
+        assert isinstance(val, str) and val.strip(), f'Feld "{key}" leer.'
+    col = data.get('colophon')
+    assert isinstance(col, dict), 'Feld "colophon" fehlt.'
+    for key in ('deva', 'iast', 'de', 'en'):
+        val = col.get(key, '')
+        assert isinstance(val, str) and val.strip(), f'Feld "colophon.{key}" leer.'
+
     src = data.get('source')
     assert isinstance(src, dict), 'Feld "source" fehlt.'
     assert isinstance(src.get('label'), str) and src['label'].strip(), 'Feld "source.label" leer.'
     assert isinstance(src.get('url'), str) and src['url'].startswith('https://'), 'Feld "source.url" ungültig.'
+
     perfs = data.get('performances')
     assert isinstance(perfs, list) and perfs, 'Feld "performances" fehlt oder ist leer.'
     for p_idx, perf in enumerate(perfs, 1):
         assert isinstance(perf, dict), f'Performance {p_idx}: Objekt erwartet.'
         assert isinstance(perf.get('label'), str) and perf['label'].strip(), f'Performance {p_idx}: Feld "label" leer.'
         assert isinstance(perf.get('url'), str) and perf['url'].startswith('https://'), f'Performance {p_idx}: Feld "url" ungültig.'
+        if 'youtube_id' in perf:
+            assert isinstance(perf['youtube_id'], str) and YOUTUBE_ID_RE.match(perf['youtube_id']), (
+                f'Performance {p_idx}: "youtube_id" ungültig.'
+            )
+
     strophes = data.get('strophes')
     assert isinstance(strophes, list) and len(strophes) == 21, 'Es werden genau 21 Strophen erwartet.'
     for idx, strophe in enumerate(strophes, 1):
         assert strophe.get('number') == idx, f'Unerwartete Strophennummer: {strophe.get("number")} (erwartet {idx})'
+        if 'time' in strophe:
+            t = strophe['time']
+            assert isinstance(t, dict), f'Strophe {idx}: "time" muss ein Objekt sein.'
+            start, end = t.get('start'), t.get('end')
+            assert isinstance(start, (int, float)) and not isinstance(start, bool), f'Strophe {idx}: "time.start" ungültig.'
+            assert isinstance(end, (int, float)) and not isinstance(end, bool), f'Strophe {idx}: "time.end" ungültig.'
+            assert 0 <= start < end, f'Strophe {idx}: es muss 0 <= start < end gelten ({start}..{end}).'
         padas = strophe.get('padas')
         assert isinstance(padas, list) and len(padas) == 4, f'Strophe {idx}: genau 4 Pādas erwartet.'
         for p_idx, pada in enumerate(padas, 1):
-            for key in ('deva', 'iast', 'de'):
+            for key in ('deva', 'iast', 'de', 'en'):
                 val = pada.get(key, '')
                 assert isinstance(val, str) and val.strip(), f'Strophe {idx}, Pāda {p_idx}: Feld "{key}" leer.'
                 assert not CYRILLIC_RE.search(val), f'Strophe {idx}, Pāda {p_idx}: Kyrillisches Zeichen in "{key}".'
@@ -43,45 +130,155 @@ def validate(data: dict) -> None:
         assert f'॥ {idx} ॥' in padas[3]['iast'], f'Strophe {idx}: IAST-Nummer {idx} fehlt in Pāda 4.'
 
 
-def render_strophe(strophe: dict) -> str:
-    """Renders a single strophe section with Devanagari, IAST, and German layers."""
+def render_strophe(strophe: dict, cfg: dict, lang: str, has_yt: bool = False) -> str:
+    """Renders a single strophe section with Devanagari, IAST, and localized translation layers."""
     num = strophe['number']
+    play_btn = ''
+    if has_yt and 'time' in strophe:
+        t = strophe['time']
+        play_aria = html.escape(cfg['play_aria_tmpl'].format(num=num))
+        play_btn = (
+            f'<button type="button" class="play-btn" data-start="{t["start"]:.2f}" data-end="{t["end"]:.2f}" '
+            f'aria-label="{play_aria}">{html.escape(cfg["play_label"])}</button>'
+        )
+    trans_key = cfg['trans_key']
     padas_html = []
     for pada in strophe['padas']:
         padas_html.append(
             '    <div class="pada">\n'
             f'      <p class="deva" lang="sa-Deva">{html.escape(pada["deva"])}</p>\n'
             f'      <p class="iast" lang="sa-Latn">{html.escape(pada["iast"])}</p>\n'
-            f'      <p class="trans" lang="de">{html.escape(pada["de"])}</p>\n'
+            f'      <p class="trans" lang="{lang}">{html.escape(pada[trans_key])}</p>\n'
             '    </div>'
         )
     return (
         f'  <section class="strophe" id="strophe-{num}" aria-labelledby="strophe-{num}-title">\n'
-        f'    <h2 id="strophe-{num}-title">Strophe {num}</h2>\n'
+        f'    <div class="strophe-head"><h2 id="strophe-{num}-title">{html.escape(cfg["strophe_word"])} {num}</h2>{play_btn}</div>\n'
         + '\n'.join(padas_html)
         + '\n  </section>'
     )
 
 
-def main() -> None:
-    with open(INPUT_PATH, encoding='utf-8') as f:
-        data = json.load(f)
-    validate(data)
-
+def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_strophes: bool) -> str:
+    """Renders a complete DE or EN static HTML page for MahishasuraMardini."""
+    p = cfg['prefix']
     nav_links = '\n'.join(
-        f'        <a href="#strophe-{s["number"]}" aria-label="Strophe {s["number"]}">{s["number"]}</a>'
+        f'        <a href="#strophe-{s["number"]}" aria-label="{html.escape(cfg["strophe_word"])} {s["number"]}">{s["number"]}</a>'
         for s in data['strophes']
     )
-    strophes_html = '\n'.join(render_strophe(s) for s in data['strophes'])
+    strophes_html = '\n'.join(render_strophe(s, cfg, lang, has_timed_strophes) for s in data['strophes'])
     col = data['colophon']
     src = data['source']
     perfs_html = '\n'.join(
-        f'    <p><a href="{html.escape(p["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(p["label"])}</a></p>'
-        for p in data['performances']
+        f'    <p><a href="{html.escape(perf["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(perf["label"])}</a></p>'
+        for perf in data['performances']
     )
+    yt_wrap_html = '\n    <div id="yt-player-wrap" class="yt-player-wrap" hidden><div id="yt-player"></div></div>' if has_timed_strophes else ''
+    yt_script = ''
+    if has_timed_strophes:
+        yt_script = f'''
+<script>
+(function () {{
+  var YT_ID = {json.dumps(youtube_id)};
+  var PLAY_LABEL = {json.dumps(cfg['play_label'])};
+  var STOP_LABEL = {json.dumps(cfg['stop_label'])};
+  var wrap = document.getElementById('yt-player-wrap');
+  var player = null, loading = false, ready = false, pending = null;
+  var activeBtn = null, activeStart = 0, activeEnd = 0, timer = 0, startedAt = 0;
+  var enteredClip = false, clipToken = 0;
 
-    page = f'''<!DOCTYPE html>
-<html lang="de">
+  function clearWatch() {{
+    if (timer) {{ clearInterval(timer); timer = 0; }}
+  }}
+
+  function resetBtn() {{
+    clearWatch();
+    enteredClip = false;
+    if (activeBtn) {{
+      activeBtn.classList.remove('is-playing');
+      activeBtn.textContent = PLAY_LABEL;
+      activeBtn = null;
+    }}
+  }}
+
+  function playClip(btn, start, end) {{
+    resetBtn();
+    if (wrap) wrap.hidden = false;
+    clipToken += 1;
+    var tok = clipToken;
+    activeBtn = btn;
+    activeStart = start;
+    activeEnd = end;
+    enteredClip = false;
+    startedAt = Date.now();
+    btn.classList.add('is-playing');
+    btn.textContent = STOP_LABEL;
+    player.seekTo(start, true);
+    player.playVideo();
+    timer = setInterval(function () {{
+      if (tok !== clipToken || !player || typeof player.getCurrentTime !== 'function') return;
+      var t = player.getCurrentTime();
+      if (!enteredClip) {{
+        if (t >= activeStart - 1.5 && t < activeEnd) {{
+          enteredClip = true;
+        }}
+        return;
+      }}
+      if (t >= activeEnd) {{
+        player.pauseVideo();
+        resetBtn();
+      }}
+    }}, 150);
+  }}
+
+  function ensurePlayer(cb) {{
+    if (ready && player) {{ cb(); return; }}
+    pending = cb;
+    if (loading) return;
+    loading = true;
+    window.onYouTubeIframeAPIReady = function () {{
+      player = new window.YT.Player('yt-player', {{
+        host: 'https://www.youtube-nocookie.com',
+        videoId: YT_ID,
+        playerVars: {{ rel: 0, modestbranding: 1 }},
+        events: {{
+          onReady: function () {{
+            ready = true;
+            if (pending) {{ var fn = pending; pending = null; fn(); }}
+          }},
+          onStateChange: function (ev) {{
+            if ((ev.data === 0 || (ev.data === 2 && (enteredClip || Date.now() - startedAt > 1000))) && activeBtn) {{
+              resetBtn();
+            }}
+          }}
+        }}
+      }});
+    }};
+    var s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(s);
+  }}
+
+  document.addEventListener('click', function (ev) {{
+    var btn = ev.target.closest('.play-btn');
+    if (!btn) return;
+    if (activeBtn === btn) {{
+      if (player && typeof player.pauseVideo === 'function') player.pauseVideo();
+      resetBtn();
+      return;
+    }}
+    var start = parseFloat(btn.dataset.start), end = parseFloat(btn.dataset.end);
+    ensurePlayer(function () {{ playClip(btn, start, end); }});
+  }});
+}})();
+</script>'''
+
+    desc = data[cfg['desc_key']]
+    sub = data[cfg['sub_key']]
+    col_trans = col[cfg['trans_key']]
+
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,32 +286,33 @@ def main() -> None:
 <script>
 (function(){{var m=null,q=matchMedia('(prefers-color-scheme: dark)');try{{m=localStorage.getItem('bv-theme')}}catch(e){{}}if(m!=='light'&&m!=='dark')m=null;var d=m?m==='dark':q.matches,r=document.documentElement;document.querySelector('meta[name="color-scheme"]').content=m||'light dark';r.classList.toggle('dark',d);if(m)r.dataset.theme=m}})();
 </script>
-<title>Mahiṣāsuramardini Stotram – Chandas</title>
-<link rel="icon" type="image/png" href="assets/birchville_logo.png">
-<link rel="apple-touch-icon" href="assets/og-icon.png">
+<title>{html.escape(cfg['title'])}</title>
+<link rel="icon" type="image/png" href="{p}assets/birchville_logo.png">
+<link rel="apple-touch-icon" href="{p}assets/og-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mahiṣāsuramardini Stotram – Chandas">
-<meta property="og:description" content="{html.escape(data['description_de'])}">
+<meta property="og:title" content="{html.escape(cfg['title'])}">
+<meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://docs.birchville.org/chandas/og-icon.png">
 <meta property="og:image:width" content="128">
 <meta property="og:image:height" content="128">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://docs.birchville.org/chandas/og-icon.png">
-<link rel="stylesheet" href="birchville.css">
-<link rel="stylesheet" href="stotram.css">
+<link rel="stylesheet" href="{p}birchville.css">
+<link rel="stylesheet" href="{p}stotram.css">
 </head>
 <body>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand-link" href="index.html">
-      <img class="brand-logo" src="assets/birchville_logo.png" alt="Birchville Wappen" width="34" height="34">
-      <span>Mahiṣāsuramardini Stotram</span>
+      <img class="brand-logo" src="{p}assets/birchville_logo.png" alt="{html.escape(cfg['crest_alt'])}" width="34" height="34">
+      <span>{html.escape(cfg['brand'])}</span>
     </a>
     <div class="header-actions">
-      <nav aria-label="Brotkrümel">
-        <a class="nav-back" href="../">← Chandas</a>
+      <nav aria-label="{html.escape(cfg['breadcrumb_aria'])}">
+        <a class="nav-back" href="{cfg['root_href']}">← Chandas</a>
       </nav>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Zwischen heller und dunkler Ansicht wechseln">
+      <a class="lang-toggle" href="{cfg['lang_href']}" hreflang="{cfg['lang_attr']}" lang="{cfg['lang_attr']}" aria-label="{html.escape(cfg['lang_aria'])}">{cfg['lang_code']}</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{html.escape(cfg['theme_label'])}">
         <span class="icon-light" aria-hidden="true">☾</span>
         <span class="icon-dark" aria-hidden="true">☀</span>
       </button>
@@ -123,43 +321,43 @@ def main() -> None:
 </header>
 <main class="stotram-body" id="stotram-body">
   <div class="curation-banner">
-    <img src="assets/birchville_logo.png" alt="" width="38" height="38">
+    <img src="{p}assets/birchville_logo.png" alt="" width="38" height="38">
     <div>
       <div class="curation-kicker">Birchville Scholarly Synthesis</div>
-      <div class="curation-title">{html.escape(data['description_de'])}</div>
+      <div class="curation-title">{html.escape(desc)}</div>
     </div>
   </div>
   <div class="stotram-header">
     <h1 lang="sa-Deva">{html.escape(data['title_deva'])}</h1>
     <p class="stotram-iast" lang="sa-Latn">{html.escape(data['title_iast'])}</p>
-    <p class="stotram-subtitle">{html.escape(data['subtitle_de'])}</p>
+    <p class="stotram-subtitle">{html.escape(sub)}</p>
   </div>
   <aside class="specials-box performance-box" aria-labelledby="beispiel-performance">
-    <h2 id="beispiel-performance">Beispiel-Performance</h2>
-{perfs_html}
+    <h2 id="beispiel-performance">{html.escape(cfg['perf_title'])}</h2>
+{perfs_html}{yt_wrap_html}
   </aside>
-  <section class="controls-bar" aria-label="Anzeige und Navigation">
-    <div class="layer-toggles" role="group" aria-label="Textebenen ein- oder ausblenden">
-      <span class="controls-label">Ebenen:</span>
+  <section class="controls-bar" aria-label="{html.escape(cfg['controls_aria'])}">
+    <div class="layer-toggles" role="group" aria-label="{html.escape(cfg['layers_aria'])}">
+      <span class="controls-label">{html.escape(cfg['layers_label'])}</span>
       <button type="button" class="toggle-btn" data-layer="deva" aria-pressed="true">Devanāgarī</button>
       <button type="button" class="toggle-btn" data-layer="iast" aria-pressed="true">IAST</button>
-      <button type="button" class="toggle-btn" data-layer="de" aria-pressed="true">Deutsch</button>
+      <button type="button" class="toggle-btn" data-layer="de" aria-pressed="true">{html.escape(cfg['trans_btn'])}</button>
     </div>
-    <nav class="strophe-nav" aria-label="Strophen-Schnellnavigation">
-      <span class="controls-label">Strophe:</span>
+    <nav class="strophe-nav" aria-label="{html.escape(cfg['strophe_nav_aria'])}">
+      <span class="controls-label">{html.escape(cfg['strophe_label'])}</span>
 {nav_links}
     </nav>
   </section>
 {strophes_html}
-  <aside class="colophon" aria-label="Schlussformel">
+  <aside class="colophon" aria-label="{html.escape(cfg['colophon_aria'])}">
     <p class="deva" lang="sa-Deva">{html.escape(col['deva'])}</p>
     <p class="iast" lang="sa-Latn">{html.escape(col['iast'])}</p>
-    <p class="trans" lang="de">{html.escape(col['de'])}</p>
+    <p class="trans" lang="{lang}">{html.escape(col_trans)}</p>
   </aside>
-  <p class="source-note">Quelle: <a href="{html.escape(src['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(src['label'])}</a></p>
+  <p class="source-note">{html.escape(cfg['source_label'])} <a href="{html.escape(src['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(src['label'])}</a></p>
 </main>
-<footer class="site-footer">Birchville Scholarly Synthesis · Mahiṣāsuramardini Stotram</footer>
-<script src="theme.js" defer></script>
+<footer class="site-footer">{html.escape(cfg['footer'])}</footer>
+<script src="{p}theme.js" defer></script>
 <script>
 (function () {{
   var body = document.getElementById('stotram-body');
@@ -178,14 +376,26 @@ def main() -> None:
     }});
   }});
 }})();
-</script>
+</script>{yt_script}
 </body>
 </html>
 '''
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, 'w', encoding='utf-8') as f:
-        f.write(page)
-    print(f'{OUTPUT_PATH} geschrieben ({len(data["strophes"])} Strophen)')
+
+
+def main() -> None:
+    with open(INPUT_PATH, encoding='utf-8') as f:
+        data = json.load(f)
+    validate(data)
+
+    youtube_id = next((p.get('youtube_id', '') for p in data['performances'] if p.get('youtube_id')), '')
+    has_timed_strophes = bool(youtube_id and any('time' in s for s in data['strophes']))
+
+    for lang, cfg in LANG_CFG.items():
+        page = render_page(data, lang, cfg, youtube_id, has_timed_strophes)
+        os.makedirs(os.path.dirname(cfg['out_path']), exist_ok=True)
+        with open(cfg['out_path'], 'w', encoding='utf-8') as f:
+            f.write(page)
+        print(f'{cfg["out_path"]} geschrieben ({len(data["strophes"])} Strophen)')
 
 
 if __name__ == '__main__':

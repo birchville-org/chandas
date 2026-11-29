@@ -32,6 +32,7 @@
       <nav aria-label="Brotkrümel">
         <a class="nav-back" href="../">← Chandas</a>
       </nav>
+      <a class="lang-toggle" href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Zwischen heller und dunkler Ansicht wechseln">
         <span class="icon-light" aria-hidden="true">☾</span>
         <span class="icon-dark" aria-hidden="true">☀</span>
@@ -55,6 +56,7 @@
   <aside class="specials-box performance-box" aria-labelledby="beispiel-performance">
     <h2 id="beispiel-performance">Beispiel-Performance</h2>
     <p><a href="https://www.youtube.com/watch?v=442ewPgXHQ0" target="_blank" rel="noopener noreferrer">Rajalakshmee Sanjay – Aigiri Nandini (YouTube, Rajshri Soul)</a></p>
+    <div id="yt-player-wrap" class="yt-player-wrap" hidden><div id="yt-player"></div></div>
   </aside>
   <section class="controls-bar" aria-label="Anzeige und Navigation">
     <div class="layer-toggles" role="group" aria-label="Textebenen ein- oder ausblenden">
@@ -89,7 +91,7 @@
     </nav>
   </section>
   <section class="strophe" id="strophe-1" aria-labelledby="strophe-1-title">
-    <h2 id="strophe-1-title">Strophe 1</h2>
+    <div class="strophe-head"><h2 id="strophe-1-title">Strophe 1</h2><button type="button" class="play-btn" data-start="23.50" data-end="66.30" aria-label="Strophe 1 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि गिरिनन्दिनि नन्दितमेदिनि विश्वविनोदिनि नन्दिनुते</p>
       <p class="iast" lang="sa-Latn">ayi girinandini nanditamedini viśvavinodini nandinute</p>
@@ -112,7 +114,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-2" aria-labelledby="strophe-2-title">
-    <h2 id="strophe-2-title">Strophe 2</h2>
+    <div class="strophe-head"><h2 id="strophe-2-title">Strophe 2</h2><button type="button" class="play-btn" data-start="67.50" data-end="109.90" aria-label="Strophe 2 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">सुरवरवर्षिणि दुर्धरधर्षिणि दुर्मुखमर्षिणि हर्षरते</p>
       <p class="iast" lang="sa-Latn">suravaravarṣiṇi durdharadharṣiṇi durmukhamarṣiṇi harṣarate</p>
@@ -135,7 +137,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-3" aria-labelledby="strophe-3-title">
-    <h2 id="strophe-3-title">Strophe 3</h2>
+    <div class="strophe-head"><h2 id="strophe-3-title">Strophe 3</h2><button type="button" class="play-btn" data-start="111.00" data-end="153.00" aria-label="Strophe 3 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि जगदम्ब मदम्ब कदम्ब वनप्रियवासिनि हासरते</p>
       <p class="iast" lang="sa-Latn">ayi jagadamba madamba kadamba vanapriyavāsini hāsarate</p>
@@ -158,7 +160,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-4" aria-labelledby="strophe-4-title">
-    <h2 id="strophe-4-title">Strophe 4</h2>
+    <div class="strophe-head"><h2 id="strophe-4-title">Strophe 4</h2><button type="button" class="play-btn" data-start="154.40" data-end="196.60" aria-label="Strophe 4 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि शतखण्ड विखण्डितरुण्ड वितुण्डितशुण्ड गजाधिपते</p>
       <p class="iast" lang="sa-Latn">ayi śatakhaṇḍa vikhaṇḍitaruṇḍa vituṇḍitaśuṇḍa gajādhipate</p>
@@ -181,7 +183,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-5" aria-labelledby="strophe-5-title">
-    <h2 id="strophe-5-title">Strophe 5</h2>
+    <div class="strophe-head"><h2 id="strophe-5-title">Strophe 5</h2><button type="button" class="play-btn" data-start="197.90" data-end="240.20" aria-label="Strophe 5 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि रणदुर्मद शत्रुवधोदित दुर्धरनिर्जर शक्तिभृते</p>
       <p class="iast" lang="sa-Latn">ayi raṇadurmada śatruvadhodita durdharanirjara śaktibhṛte</p>
@@ -204,7 +206,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-6" aria-labelledby="strophe-6-title">
-    <h2 id="strophe-6-title">Strophe 6</h2>
+    <div class="strophe-head"><h2 id="strophe-6-title">Strophe 6</h2><button type="button" class="play-btn" data-start="241.40" data-end="283.30" aria-label="Strophe 6 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि शरणागत वैरिवधुवर वीरवराभय दायकरे</p>
       <p class="iast" lang="sa-Latn">ayi śaraṇāgata vairivadhuvara vīravarābhaya dāyakare</p>
@@ -227,7 +229,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-7" aria-labelledby="strophe-7-title">
-    <h2 id="strophe-7-title">Strophe 7</h2>
+    <div class="strophe-head"><h2 id="strophe-7-title">Strophe 7</h2><button type="button" class="play-btn" data-start="284.80" data-end="327.00" aria-label="Strophe 7 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि निजहुङ्कृति मात्रनिराकृत धूम्रविलोचन धूम्रशते</p>
       <p class="iast" lang="sa-Latn">ayi nijahuṅkṛti mātranirākṛta dhūmravilocana dhūmraśate</p>
@@ -250,7 +252,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-8" aria-labelledby="strophe-8-title">
-    <h2 id="strophe-8-title">Strophe 8</h2>
+    <div class="strophe-head"><h2 id="strophe-8-title">Strophe 8</h2><button type="button" class="play-btn" data-start="328.20" data-end="370.60" aria-label="Strophe 8 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">धनुरनुषङ्ग रणक्षणसङ्ग परिस्फुरदङ्ग नटत्कटके</p>
       <p class="iast" lang="sa-Latn">dhanuranuṣaṅga raṇakṣaṇasaṅga parisphuradaṅga naṭatkaṭake</p>
@@ -273,7 +275,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-9" aria-labelledby="strophe-9-title">
-    <h2 id="strophe-9-title">Strophe 9</h2>
+    <div class="strophe-head"><h2 id="strophe-9-title">Strophe 9</h2></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">सुरललना ततथेयि तथेयि कृताभिनयोदर नृत्यरते</p>
       <p class="iast" lang="sa-Latn">suralalanā tatatheyi tatheyi kṛtābhinayodara nṛtyarate</p>
@@ -296,7 +298,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-10" aria-labelledby="strophe-10-title">
-    <h2 id="strophe-10-title">Strophe 10</h2>
+    <div class="strophe-head"><h2 id="strophe-10-title">Strophe 10</h2><button type="button" class="play-btn" data-start="371.70" data-end="413.80" aria-label="Strophe 10 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">जय जय जप्य जयेजयशब्द परस्तुति तत्परविश्वनुते</p>
       <p class="iast" lang="sa-Latn">jaya jaya japya jayejayaśabda parastuti tatparaviśvanute</p>
@@ -319,7 +321,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-11" aria-labelledby="strophe-11-title">
-    <h2 id="strophe-11-title">Strophe 11</h2>
+    <div class="strophe-head"><h2 id="strophe-11-title">Strophe 11</h2><button type="button" class="play-btn" data-start="415.10" data-end="457.30" aria-label="Strophe 11 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि सुमनःसुमनःसुमनः सुमनःसुमनोहरकान्तियुते</p>
       <p class="iast" lang="sa-Latn">ayi sumanaḥsumanaḥsumanaḥ sumanaḥsumanoharakāntiyute</p>
@@ -342,7 +344,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-12" aria-labelledby="strophe-12-title">
-    <h2 id="strophe-12-title">Strophe 12</h2>
+    <div class="strophe-head"><h2 id="strophe-12-title">Strophe 12</h2><button type="button" class="play-btn" data-start="458.60" data-end="500.90" aria-label="Strophe 12 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">सहितमहाहव मल्लमतल्लिक मल्लितरल्लक मल्लरते</p>
       <p class="iast" lang="sa-Latn">sahitamahāhava mallamatallika mallitarallaka mallarate</p>
@@ -365,7 +367,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-13" aria-labelledby="strophe-13-title">
-    <h2 id="strophe-13-title">Strophe 13</h2>
+    <div class="strophe-head"><h2 id="strophe-13-title">Strophe 13</h2><button type="button" class="play-btn" data-start="502.10" data-end="544.10" aria-label="Strophe 13 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अविरलगण्ड गलन्मदमेदुर मत्तमतङ्गज राजपते</p>
       <p class="iast" lang="sa-Latn">aviralagaṇḍa galanmadamedura mattamataṅgaja rājapate</p>
@@ -388,7 +390,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-14" aria-labelledby="strophe-14-title">
-    <h2 id="strophe-14-title">Strophe 14</h2>
+    <div class="strophe-head"><h2 id="strophe-14-title">Strophe 14</h2><button type="button" class="play-btn" data-start="545.50" data-end="587.70" aria-label="Strophe 14 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">कमलदलामल कोमलकान्ति कलाकलितामल भाललते</p>
       <p class="iast" lang="sa-Latn">kamaladalāmala komalakānti kalākalitāmala bhālalate</p>
@@ -411,7 +413,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-15" aria-labelledby="strophe-15-title">
-    <h2 id="strophe-15-title">Strophe 15</h2>
+    <div class="strophe-head"><h2 id="strophe-15-title">Strophe 15</h2><button type="button" class="play-btn" data-start="588.90" data-end="631.30" aria-label="Strophe 15 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">करमुरलीरव वीजितकूजित लज्जितकोकिल मञ्जुमते</p>
       <p class="iast" lang="sa-Latn">karamuralīrava vījitakūjita lajjitakokila mañjumate</p>
@@ -434,7 +436,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-16" aria-labelledby="strophe-16-title">
-    <h2 id="strophe-16-title">Strophe 16</h2>
+    <div class="strophe-head"><h2 id="strophe-16-title">Strophe 16</h2><button type="button" class="play-btn" data-start="632.40" data-end="674.40" aria-label="Strophe 16 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">कटितटपीत दुकूलविचित्र मयूखतिरस्कृत चन्द्ररुचे</p>
       <p class="iast" lang="sa-Latn">kaṭitaṭapīta dukūlavicitra mayūkhatiraskṛta candraruce</p>
@@ -457,7 +459,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-17" aria-labelledby="strophe-17-title">
-    <h2 id="strophe-17-title">Strophe 17</h2>
+    <div class="strophe-head"><h2 id="strophe-17-title">Strophe 17</h2><button type="button" class="play-btn" data-start="675.80" data-end="718.00" aria-label="Strophe 17 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">विजितसहस्रकरैक सहस्रकरैक सहस्रकरैकनुते</p>
       <p class="iast" lang="sa-Latn">vijitasahasrakaraika sahasrakaraika sahasrakaraikanute</p>
@@ -480,7 +482,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-18" aria-labelledby="strophe-18-title">
-    <h2 id="strophe-18-title">Strophe 18</h2>
+    <div class="strophe-head"><h2 id="strophe-18-title">Strophe 18</h2><button type="button" class="play-btn" data-start="719.30" data-end="761.70" aria-label="Strophe 18 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">पदकमलं करुणानिलये वरिवस्यति योऽनुदिनं सुशिवे</p>
       <p class="iast" lang="sa-Latn">padakamalaṃ karuṇānilaye varivasyati yo’nudinaṃ suśive</p>
@@ -503,7 +505,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-19" aria-labelledby="strophe-19-title">
-    <h2 id="strophe-19-title">Strophe 19</h2>
+    <div class="strophe-head"><h2 id="strophe-19-title">Strophe 19</h2><button type="button" class="play-btn" data-start="762.70" data-end="804.70" aria-label="Strophe 19 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">कनकलसत्कलसिन्धुजलैरनुषिञ्चति तेगुणरङ्गभुवम्</p>
       <p class="iast" lang="sa-Latn">kanakalasatkalasindhujalairanuṣiñcati teguṇaraṅgabhuvam</p>
@@ -526,7 +528,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-20" aria-labelledby="strophe-20-title">
-    <h2 id="strophe-20-title">Strophe 20</h2>
+    <div class="strophe-head"><h2 id="strophe-20-title">Strophe 20</h2><button type="button" class="play-btn" data-start="806.20" data-end="848.40" aria-label="Strophe 20 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">तव विमलेन्दुकुलं वदनेन्दुमलं सकलं ननु कूलयते</p>
       <p class="iast" lang="sa-Latn">tava vimalendukulaṃ vadanendumalaṃ sakalaṃ nanu kūlayate</p>
@@ -549,7 +551,7 @@
     </div>
   </section>
   <section class="strophe" id="strophe-21" aria-labelledby="strophe-21-title">
-    <h2 id="strophe-21-title">Strophe 21</h2>
+    <div class="strophe-head"><h2 id="strophe-21-title">Strophe 21</h2><button type="button" class="play-btn" data-start="849.60" data-end="891.20" aria-label="Strophe 21 abspielen">▶ Abspielen</button></div>
     <div class="pada">
       <p class="deva" lang="sa-Deva">अयि मयि दीन दयालुतया कृपयैव त्वया भवितव्यमुमे</p>
       <p class="iast" lang="sa-Latn">ayi mayi dīna dayālutayā kṛpayaiva tvayā bhavitavyamume</p>
@@ -596,6 +598,101 @@
       if (next) body.removeAttribute(attr);
       else body.setAttribute(attr, 'true');
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  var YT_ID = "442ewPgXHQ0";
+  var PLAY_LABEL = "\u25b6 Abspielen";
+  var STOP_LABEL = "\u25a0 Stopp";
+  var wrap = document.getElementById('yt-player-wrap');
+  var player = null, loading = false, ready = false, pending = null;
+  var activeBtn = null, activeStart = 0, activeEnd = 0, timer = 0, startedAt = 0;
+  var enteredClip = false, clipToken = 0;
+
+  function clearWatch() {
+    if (timer) { clearInterval(timer); timer = 0; }
+  }
+
+  function resetBtn() {
+    clearWatch();
+    enteredClip = false;
+    if (activeBtn) {
+      activeBtn.classList.remove('is-playing');
+      activeBtn.textContent = PLAY_LABEL;
+      activeBtn = null;
+    }
+  }
+
+  function playClip(btn, start, end) {
+    resetBtn();
+    if (wrap) wrap.hidden = false;
+    clipToken += 1;
+    var tok = clipToken;
+    activeBtn = btn;
+    activeStart = start;
+    activeEnd = end;
+    enteredClip = false;
+    startedAt = Date.now();
+    btn.classList.add('is-playing');
+    btn.textContent = STOP_LABEL;
+    player.seekTo(start, true);
+    player.playVideo();
+    timer = setInterval(function () {
+      if (tok !== clipToken || !player || typeof player.getCurrentTime !== 'function') return;
+      var t = player.getCurrentTime();
+      if (!enteredClip) {
+        if (t >= activeStart - 1.5 && t < activeEnd) {
+          enteredClip = true;
+        }
+        return;
+      }
+      if (t >= activeEnd) {
+        player.pauseVideo();
+        resetBtn();
+      }
+    }, 150);
+  }
+
+  function ensurePlayer(cb) {
+    if (ready && player) { cb(); return; }
+    pending = cb;
+    if (loading) return;
+    loading = true;
+    window.onYouTubeIframeAPIReady = function () {
+      player = new window.YT.Player('yt-player', {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: YT_ID,
+        playerVars: { rel: 0, modestbranding: 1 },
+        events: {
+          onReady: function () {
+            ready = true;
+            if (pending) { var fn = pending; pending = null; fn(); }
+          },
+          onStateChange: function (ev) {
+            if ((ev.data === 0 || (ev.data === 2 && (enteredClip || Date.now() - startedAt > 1000))) && activeBtn) {
+              resetBtn();
+            }
+          }
+        }
+      });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(s);
+  }
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.play-btn');
+    if (!btn) return;
+    if (activeBtn === btn) {
+      if (player && typeof player.pauseVideo === 'function') player.pauseVideo();
+      resetBtn();
+      return;
+    }
+    var start = parseFloat(btn.dataset.start), end = parseFloat(btn.dataset.end);
+    ensurePlayer(function () { playClip(btn, start, end); });
   });
 })();
 </script>
