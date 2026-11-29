@@ -184,8 +184,8 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
   var STOP_LABEL = {json.dumps(cfg['stop_label'])};
   var wrap = document.getElementById('yt-player-wrap');
   var player = null, loading = false, ready = false, pending = null;
-  var activeBtn = null, activeStart = 0, activeEnd = 0, timer = 0, startedAt = 0;
-  var enteredClip = false, clipToken = 0;
+  var activeBtn = null, activeStart = 0, activeEnd = 0, timer = 0;
+  var enteredClip = false, hasPlayed = false, clipToken = 0;
 
   function clearWatch() {{
     if (timer) {{ clearInterval(timer); timer = 0; }}
@@ -194,6 +194,7 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
   function resetBtn() {{
     clearWatch();
     enteredClip = false;
+    hasPlayed = false;
     if (activeBtn) {{
       activeBtn.classList.remove('is-playing');
       activeBtn.textContent = PLAY_LABEL;
@@ -210,16 +211,19 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
     activeStart = start;
     activeEnd = end;
     enteredClip = false;
-    startedAt = Date.now();
+    hasPlayed = false;
     btn.classList.add('is-playing');
     btn.textContent = STOP_LABEL;
-    player.seekTo(start, true);
-    player.playVideo();
+    player.loadVideoById({{
+      videoId: YT_ID,
+      startSeconds: start,
+      endSeconds: Math.ceil(end)
+    }});
     timer = setInterval(function () {{
       if (tok !== clipToken || !player || typeof player.getCurrentTime !== 'function') return;
       var t = player.getCurrentTime();
       if (!enteredClip) {{
-        if (t >= activeStart - 1.5 && t < activeEnd) {{
+        if (hasPlayed && t >= activeStart - 2.0 && t < activeEnd) {{
           enteredClip = true;
         }}
         return;
@@ -248,7 +252,10 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
             if (pending) {{ var fn = pending; pending = null; fn(); }}
           }},
           onStateChange: function (ev) {{
-            if ((ev.data === 0 || (ev.data === 2 && (enteredClip || Date.now() - startedAt > 1000))) && activeBtn) {{
+            if (!activeBtn) return;
+            if (ev.data === 1) {{
+              hasPlayed = true;
+            }} else if (ev.data === 0 || (ev.data === 2 && hasPlayed)) {{
               resetBtn();
             }}
           }}
