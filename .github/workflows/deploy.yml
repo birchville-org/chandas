@@ -30,10 +30,10 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           cp -R en _site/en
-          cp SanskritMetrik/docs/birchville.css _site/birchville.css
-          cp SanskritMetrik/docs/theme.js _site/theme.js
-          cp -R SanskritMetrik/docs/assets _site/assets
-          cp SanskritMetrik/docs/assets/og-icon.png _site/og-icon.png
+          cp MahishasuraMardini/docs/birchville.css _site/birchville.css
+          cp MahishasuraMardini/docs/theme.js _site/theme.js
+          cp -R MahishasuraMardini/docs/assets _site/assets
+          cp MahishasuraMardini/docs/assets/og-icon.png _site/og-icon.png
           for dir in */docs; do
             sub="${dir%/docs}"
             mkdir -p "_site/$sub"
