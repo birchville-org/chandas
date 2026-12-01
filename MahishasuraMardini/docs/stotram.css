@@ -243,3 +243,7 @@
   letter-spacing: 0.06em;
   color: var(--accent);
 }
+
+.analyse colgroup {
+  display: none;
+}

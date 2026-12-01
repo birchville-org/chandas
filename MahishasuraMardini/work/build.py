@@ -150,13 +150,17 @@ def validate(data: dict) -> None:
 
 def analyse_assets(cfg: dict) -> tuple:
     """Kopiert das fixe Analyse-DOCX nach docs/analyse/ und liefert (Dateiname, HTML-Abschnitte je Strophe)."""
+    assert shutil.which('pandoc'), 'pandoc fehlt im PATH (Voraussetzung für das Analyse-Popup, getestet mit pandoc 3.14)'
     name = f"stotram{cfg['analyse_suffix']}.docx"
     src = os.path.join('..', 'input', 'analysen', name)
     assert os.path.exists(src), f'Analyse-DOCX fehlt: {src}'
     os.makedirs(os.path.join('..', 'docs', 'analyse'), exist_ok=True)
     shutil.copy2(src, os.path.join('..', 'docs', 'analyse', name))
-    fragment = subprocess.run(['pandoc', src, '-f', 'docx', '-t', 'html5', '--wrap=none'],
+    fragment = subprocess.run(['pandoc', src, '-f', 'docx-auto_identifiers', '-t', 'html5', '--wrap=none'],
                               capture_output=True, check=True, text=True).stdout
+    if cfg['analyse_suffix'] == '':          # deutsche Fassung enthält je Strophe einen englischen Übersetzungsabsatz
+        fragment = fragment.replace('<p><strong>EN:</strong>', '<p lang="en"><strong>EN:</strong>')
+    fragment = re.sub(r'<h3 id="[^"]*"', '<h3', fragment)     # pandoc-Auto-IDs würden mit den Strophen-IDs der Seite kollidieren
     parts = re.split(r'(?=<h3[ >])', fragment)[1:]          # Teil vor der ersten Strophe (Titelzeile) entfällt
     assert len(parts) == 21, f'{name}: {len(parts)} Strophenabschnitte statt 21'
     sections = ''.join(

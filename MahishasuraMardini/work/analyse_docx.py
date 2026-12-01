@@ -5,6 +5,7 @@ Aufruf: uv run --with python-docx python3 analyse_docx.py
 Hinweis: überschreibt vorhandene DOCX; nur einmalig bzw. bewusst starten, wenn die DOCX von Hand gepflegt werden."""
 import copy, glob, json, os, runpy
 import docx
+from analysen.korrekturen import korrigiere
 from docx.table import Table, _Row
 from docx.text.paragraph import Paragraph
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +41,7 @@ def load_parts():
     for f in sorted(glob.glob('analysen/part_*.py')):
         parts.update(runpy.run_path(f)['PART'])
     assert sorted(parts) == list(range(1, 22)), f'Strophen fehlen: {sorted(parts)}'
-    return parts
+    return korrigiere(parts)
 
 def build(lang, parts, data):
     t = TXT[lang]
