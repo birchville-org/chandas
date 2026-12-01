@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.5.0 (2026-12-01)
+
+### Datenintegrität & Kernfunktionen
+- Grammatische Tiefenanalysen aller 11 Verse von `SanskritMetrik/` (Methodik des Skills `sanskrit-analyzer`: Sandhi-Auflösung, Wurzeln, Verbalklassen, Stammbildung, Syntax) als DOCX in Deutsch (`input/analysen/<name>.docx`) und Englisch (`<name>_en.docx`), erzeugt aus `work/analysen.py` und `work/analysen_en.py` über `work/analyse_docx.py` mit der Vorlage `work/template.docx`.
+- Button „Grammatische Analyse (DOCX)“ / „Grammatical analysis (DOCX)“ unter dem IAST-Vers aller 22 Verseseiten (DE/EN) mit Popup (`<dialog>`, per pandoc aus der DOCX erzeugte Tabelle) und DOCX-Download unter `docs/analyse/`.
+
+### Sicherheit & Sandbox
+- Backdrop-Klick schließt das Popup nur bei Druck und Loslassen auf dem Backdrop (kein versehentliches Schließen beim Markieren).
+
+### Performance & Rendering
+- Popup-Layout im Birchville-Stil (Light/Dark über die vorhandenen Design-Tokens, `.analyse`-Tabellen in `birchville.css`).
+
+### Plattform- & Backend-Stabilität
+- `final.py` erzeugt die Analyse-Fragmente je Sprache und kopiert die DOCX nach `docs/analyse/`; `pandoc` ist neue Build-Voraussetzung (`README.md`).
+
 ## v0.4.1 (2026-11-29)
 
 ### Performance & Rendering
