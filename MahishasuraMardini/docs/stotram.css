@@ -212,3 +212,34 @@
   border: 0;
   display: block;
 }
+
+.strophe-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.analyse-all {
+  display: inline-flex;
+  align-items: center;
+}
+
+.analyse-sec[hidden] {
+  display: none;
+}
+
+.analyse-sec:not([hidden]) ~ .analyse-sec:not([hidden]) {
+  margin-top: 1.25rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--border);
+}
+
+.analyse-sec h3 {
+  margin: 0.5rem 0;
+  font-family: var(--bp-font-ui);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}

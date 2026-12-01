@@ -5,6 +5,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
@@ -39,6 +41,14 @@ LANG_CFG = {
         source_label='Quelle:',
         colophon_aria='Schlussformel',
         play_label='▶ Abspielen',
+        analyse_btn='Analyse',
+        analyse_all_btn='Analyse aller Strophen',
+        analyse_title='Grammatische Analyse',
+        analyse_all_title='Grammatische Analyse aller Strophen',
+        analyse_dl='DOCX herunterladen',
+        analyse_close='Schliessen',
+        analyse_aria_tmpl='Grammatische Analyse zu Strophe {num}',
+        analyse_suffix='',
         stop_label='■ Stopp',
         play_aria_tmpl='Strophe {num} abspielen',
         footer='Birchville Scholarly Synthesis · Mahiṣāsuramardini Stotram',
@@ -70,6 +80,14 @@ LANG_CFG = {
         source_label='Source:',
         colophon_aria='Closing formula',
         play_label='▶ Play',
+        analyse_btn='Analysis',
+        analyse_all_btn='Analysis of all stanzas',
+        analyse_title='Grammatical analysis',
+        analyse_all_title='Grammatical analysis of all stanzas',
+        analyse_dl='Download DOCX',
+        analyse_close='Close',
+        analyse_aria_tmpl='Grammatical analysis of stanza {num}',
+        analyse_suffix='_en',
         stop_label='■ Stop',
         play_aria_tmpl='Play stanza {num}',
         footer='Birchville Scholarly Synthesis · Mahiṣāsuramardini Stotram',
@@ -130,6 +148,48 @@ def validate(data: dict) -> None:
         assert f'॥ {idx} ॥' in padas[3]['iast'], f'Strophe {idx}: IAST-Nummer {idx} fehlt in Pāda 4.'
 
 
+def analyse_assets(cfg: dict) -> tuple:
+    """Kopiert das fixe Analyse-DOCX nach docs/analyse/ und liefert (Dateiname, HTML-Abschnitte je Strophe)."""
+    name = f"stotram{cfg['analyse_suffix']}.docx"
+    src = os.path.join('..', 'input', 'analysen', name)
+    assert os.path.exists(src), f'Analyse-DOCX fehlt: {src}'
+    os.makedirs(os.path.join('..', 'docs', 'analyse'), exist_ok=True)
+    shutil.copy2(src, os.path.join('..', 'docs', 'analyse', name))
+    fragment = subprocess.run(['pandoc', src, '-f', 'docx', '-t', 'html5', '--wrap=none'],
+                              capture_output=True, check=True, text=True).stdout
+    parts = re.split(r'(?=<h3[ >])', fragment)[1:]          # Teil vor der ersten Strophe (Titelzeile) entfällt
+    assert len(parts) == 21, f'{name}: {len(parts)} Strophenabschnitte statt 21'
+    sections = ''.join(
+        f'<section class="analyse-sec" data-strophe="{n}" hidden>\n{part}</section>\n'
+        for n, part in enumerate(parts, 1)
+    )
+    return name, sections
+
+
+ANALYSE_JS = '''
+(function () {
+  var dlg = document.getElementById('analyse-dialog');
+  if (!dlg) return;
+  var title = document.getElementById('analyse-title');
+  var secs = Array.prototype.slice.call(dlg.querySelectorAll('.analyse-sec'));
+  var body = dlg.querySelector('.analyse');
+  function show(which) {
+    secs.forEach(function (s) { s.hidden = which !== 'all' && s.getAttribute('data-strophe') !== which; });
+    title.textContent = which === 'all' ? dlg.getAttribute('data-title-all') : dlg.getAttribute('data-title') + ' ' + which;
+    body.scrollTop = 0;
+    dlg.showModal();
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-analyse]')).forEach(function (btn) {
+    btn.addEventListener('click', function () { show(btn.getAttribute('data-analyse')); });
+  });
+  document.getElementById('analyse-close').addEventListener('click', function () { dlg.close(); });
+  var downOnDlg = false;
+  dlg.addEventListener('mousedown', function (e) { downOnDlg = e.target === dlg; });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg && downOnDlg) dlg.close(); });
+})();
+'''
+
+
 def render_strophe(strophe: dict, cfg: dict, lang: str, has_yt: bool = False) -> str:
     """Renders a single strophe section with Devanagari, IAST, and localized translation layers."""
     num = strophe['number']
@@ -151,9 +211,15 @@ def render_strophe(strophe: dict, cfg: dict, lang: str, has_yt: bool = False) ->
             f'      <p class="trans" lang="{lang}">{html.escape(pada[trans_key])}</p>\n'
             '    </div>'
         )
+    analyse_aria = html.escape(cfg['analyse_aria_tmpl'].format(num=num))
+    analyse_btn = (
+        f'<button type="button" class="analyse-btn" data-analyse="{num}" aria-haspopup="dialog" '
+        f'aria-controls="analyse-dialog" aria-label="{analyse_aria}">{html.escape(cfg["analyse_btn"])}</button>'
+    )
     return (
         f'  <section class="strophe" id="strophe-{num}" aria-labelledby="strophe-{num}-title">\n'
-        f'    <div class="strophe-head"><h2 id="strophe-{num}-title">{html.escape(cfg["strophe_word"])} {num}</h2>{play_btn}</div>\n'
+        f'    <div class="strophe-head"><h2 id="strophe-{num}-title">{html.escape(cfg["strophe_word"])} {num}</h2>'
+        f'<span class="strophe-actions">{play_btn}{analyse_btn}</span></div>\n'
         + '\n'.join(padas_html)
         + '\n  </section>'
     )
@@ -167,6 +233,7 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
         for s in data['strophes']
     )
     strophes_html = '\n'.join(render_strophe(s, cfg, lang, has_timed_strophes) for s in data['strophes'])
+    analyse_name, analyse_sections = analyse_assets(cfg)
     col = data['colophon']
     src = data['source']
     perfs_html = '\n'.join(
@@ -351,6 +418,9 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
       <button type="button" class="toggle-btn" data-layer="iast" aria-pressed="true">IAST</button>
       <button type="button" class="toggle-btn" data-layer="de" aria-pressed="true">{html.escape(cfg['trans_btn'])}</button>
     </div>
+    <div class="analyse-all">
+      <button type="button" class="analyse-btn" data-analyse="all" aria-haspopup="dialog" aria-controls="analyse-dialog">{html.escape(cfg['analyse_all_btn'])}</button>
+    </div>
     <nav class="strophe-nav" aria-label="{html.escape(cfg['strophe_nav_aria'])}">
       <span class="controls-label">{html.escape(cfg['strophe_label'])}</span>
 {nav_links}
@@ -364,6 +434,15 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
   </aside>
   <p class="source-note">{html.escape(cfg['source_label'])} <a href="{html.escape(src['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(src['label'])}</a></p>
 </main>
+<dialog id="analyse-dialog" class="analyse-dialog" aria-labelledby="analyse-title" closedby="any" data-title="{html.escape(cfg['analyse_title'])}" data-title-all="{html.escape(cfg['analyse_all_title'])}">
+  <header class="analyse-head">
+    <h2 id="analyse-title">{html.escape(cfg['analyse_all_title'])}</h2>
+    <a class="analyse-download" href="{p}analyse/{analyse_name}" download>{html.escape(cfg['analyse_dl'])}</a>
+    <button type="button" class="analyse-close" id="analyse-close" aria-label="{html.escape(cfg['analyse_close'])}">✕</button>
+  </header>
+  <article class="analyse" lang="{lang}">
+{analyse_sections}  </article>
+</dialog>
 <footer class="site-footer">{html.escape(cfg['footer'])}</footer>
 <script src="{p}theme.js" defer></script>
 <script>
@@ -384,7 +463,8 @@ def render_page(data: dict, lang: str, cfg: dict, youtube_id: str, has_timed_str
     }});
   }});
 }})();
-</script>{yt_script}
+</script>
+<script>{ANALYSE_JS}</script>{yt_script}
 </body>
 </html>
 '''

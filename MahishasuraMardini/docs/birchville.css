@@ -358,3 +358,99 @@ svg {
   font-size: 0.85rem;
   color: var(--text-3);
 }
+
+.analyse-action {
+  margin: 0.25rem 0 1rem;
+}
+
+.analyse-btn {
+  font-family: var(--bp-font-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--bg-alt);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.analyse-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.analyse-dialog {
+  width: min(62rem, 94vw);
+  max-height: 88vh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow: hidden;
+}
+
+.analyse-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.analyse-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.analyse-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--header-bg);
+  font-family: var(--bp-font-ui);
+}
+
+.analyse-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.analyse-download {
+  font-size: 0.85rem;
+}
+
+.analyse-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.analyse {
+  padding: 0.5rem 1rem 1.25rem;
+  overflow: auto;
+  font-size: 0.95rem;
+}
+
+.analyse table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+
+.analyse th,
+.analyse td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+}
+
+.analyse th {
+  background: var(--bg-alt);
+}
+
+.analyse td:first-child {
+  width: 30%;
+}
