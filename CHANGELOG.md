@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.7.0 (2026-12-01)
+
+### Datenintegrität & Kernfunktionen
+- `SanskritMetrik` auf 12 klassische Sanskrit-Versmaße erweitert (Anuṣṭubh, *Raghuvaṃśa* 1.1 als `01` ergänzt, bestehende Versmaße auf `02`–`12` neunummeriert) und in das separate private Repository `birchville-org/sanskrit-metrik` ausgelagert.
+- Startseiten (`index.html`, `en/index.html`) auf die neue Zählung (12 Versmaße) sowie den passwortgeschützten Synology-Zugang (`https://chandas.birchville.org/SanskritMetrik/` bzw. `/en/`) aktualisiert.
+
+### Sicherheit & Sandbox
+- `SanskritMetrik` durch Auslagerung und Synology-Basic-Auth vor öffentlichem Zugriff geschützt (`birchville-org/chandas` enthält keine `SanskritMetrik`-Rohdaten oder Audiosegmente mehr).
+
+### Performance & Rendering
+- Keine Änderungen am Rendering von `MahishasuraMardini`.
+
+### Plattform- & Backend-Stabilität
+- GitHub-Pages-Workflow (`.github/workflows/deploy.yml`) bezieht Root-Assets (`birchville.css`, `theme.js`, `assets/`, `og-icon.png`) direkt aus `MahishasuraMardini/docs/`; `README.md` auf die neue Aufteilung aktualisiert.
+
 ## v0.6.0 (2026-12-01)
 
 ### Datenintegrität & Kernfunktionen
