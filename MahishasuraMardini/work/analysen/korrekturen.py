@@ -69,17 +69,25 @@ def korrigiere(parts):
                     de = de.replace('„makellos“, vi-√mṛj/mala + vi-', '„makellos, rein“, vi- + mala „Schmutz“')
                     en = re.sub(r'“(?:spotless|stainless)”, vi-√mṛj/mala \+ vi-', '“spotless, pure”, vi- + mala “dirt”', en)
                 if w == 'dhūmravilocana':
-                    de = _sub(de, 'hier Kurzform „Dhūmravilocana“', 'Name des Asura; vi-locana „Auge“, Variante zu Dhūmralocana', (n, w))
-                    en = en.replace('here short form “Dhūmravilocana”', 'name of the asura; vi-locana “eye”, variant of Dhūmralocana').replace('here short form \\"Dhūmravilocana\\"', 'name of the asura; vi-locana “eye”, variant of Dhūmralocana')
+                    de = _sub(de, 'Eigenname des Asura Dhūmralocana (hier Kurzform „Dhūmravilocana“)', 'Name des Asura (Namensvariante zu Dhūmralocana mit vi-locana „Auge“)', (n, w))
+                    en = _sub(en, 'proper name of the asura Dhūmralocana (here the form “Dhūmravilocana”)', 'name of the asura (name variant of Dhūmralocana with vi-locana “eye”)', (n, w))
                 if w == 'jananī':
                     de = 'jananī- f. (√jan 4. Kl. Ā., Kaus. janayati + -ī), Nom. Sg. „Mutter, Gebärerin“ (langes -ī: kein Vokativ, der wäre janani); Prädikatsnomen zu asi (2b): „du bist die Mutter der Welt“.'
                     en = 'jananī- f. (√jan cl. 4 Ā., caus. janayati + -ī), nom. sg. “mother, begetter” (long -ī: not a vocative, which would be janani); predicate nominal with asi (2b): “you are the mother of the world”.'
                 if w == 'bhavatyurarīkurutādurutāpamapākurute':
-                    de = de.replace('(1) bhavatī: bhavat- f., Nom. Sg. „du (höflich)“; Subjekt.', '(1) bhavatī: bhavat- f., Nom. Sg. „du (höflich)“ (unsicher: Nom. bhavatī oder Vok. bhavati; Sandhi lässt beides zu); Subjekt.')
-                    en = en.replace('(1) bhavatī: bhavat- f., nom. sg. “you (polite)”; subject.', '(1) bhavatī: bhavat- f., nom. sg. “you (polite)” (uncertain: nom. bhavatī or voc. bhavati; sandhi allows both); subject.')
+                    de = _sub(de, '(1) bhavatī: bhavat- f., Nom. Sg. „du (höflich)“; Subjekt.', '(1) bhavatī: bhavat- f., Nom. Sg. „du (höflich)“ (unsicher: Nom. bhavatī oder Vok. bhavati; Sandhi lässt beides zu); Subjekt.', (n, w))
+                    en = _sub(en, '(1) bhavatī: bhavat- f., nom. sg. “you (honorific)”; subject.', '(1) bhavatī: bhavat- f., nom. sg. “you (honorific)” (uncertain: nom. bhavatī or voc. bhavati; sandhi allows both); subject.', (n, w))
                 if w == 'vimukhīkriyate':
                     de += ' Hinweis: Die Pādaübersetzung in strophen.json gibt die Konstruktion frei (aktiv/plural) wieder; die Passivlesung ist unsicher.'
                     en += ' Note: the pāda translation in strophen.json renders the construction freely (active/plural); the passive reading is uncertain.'
+                if (n, w) == (4, 'śatakhaṇḍa'):
+                    de = _sub(de, 'Vok. Sg.; Bahuvrīhi/Karmadhāraya „(die) hundert Stücke (macht)“: Epitheton im Vok. mit Maskulinform (Genus formal m., die Anrede gilt der Göttin; unsicher).', 'Kompositionsglied (Stammform, kein eigener Vokativ); Bahuvrīhi/Karmadhāraya „(die) hundert Stücke (macht)“ (Glied der Kette; Genus formal m., die Anrede gilt der Göttin; unsicher).', (n, w))
+                    en = _sub(en, 'voc. sg.; bahuvrīhi/karmadhāraya “(who makes) a hundred pieces”: epithet in the voc., formally masculine though addressed to the goddess (uncertain).', 'compound member (stem form, not a separate vocative); bahuvrīhi/karmadhāraya “(who makes) a hundred pieces” (member of the chain; formally masculine though addressed to the goddess; uncertain).', (n, w))
+                if (n, w) == (4, 'vikhaṇḍitaruṇḍa'):
+                    en = _sub(en, 'voc. sg. (a-form, formally m.; uncertain)', 'compound member (stem form, not a separate vocative)', (n, w))
+                if (n, w) == (15, 'karamuralīrava'):
+                    de = _sub(de, ' (Anrede, Adj.), Glied der Kette', ', Glied der Kette', (n, w))
+                    en = _sub(en, ' (address, adj.), member of the chain', ', member of the chain', (n, w))
                 r[1], r[2] = de, en
             new_padas.append((label, iast, [tuple(r) for r in rows]))
         out[n] = new_padas
