@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.6.0 (2026-12-01)
+
+### Datenintegrität & Kernfunktionen
+- Grammatische Tiefenanalysen aller 21 Strophen des Mahiṣāsuramardini Stotram (412 Wortzeilen, Deutsch/Englisch) als ein DOCX für alle Strophen (`MahishasuraMardini/input/analysen/stotram.docx`, `stotram_en.docx`), erzeugt aus `work/analysen/part_*.py` mit `work/analyse_docx.py` und der Vorlage `work/template.docx`; einheitlicher Refrain und Review-Korrekturen in `work/analysen/korrekturen.py`.
+- Button „Analyse“ je Strophe und „Analyse aller Strophen“ oben (DE/EN) mit gemeinsamem Popup, das je Button nur den Abschnitt der Strophe bzw. alle Strophen zeigt, sowie DOCX-Download unter `docs/analyse/`.
+- Korrektur der Pāda-Übersetzung 21b (`jananī` als Nominativ) in `input/strophen.json` (DE/EN).
+
+### Sicherheit & Sandbox
+- Backdrop-Klick schließt das Popup nur bei Druck und Loslassen auf dem Backdrop; keine doppelten HTML-IDs durch pandoc-Überschriften.
+
+### Performance & Rendering
+- Popup-Layout im Birchville-Stil (Spaltenbreite per CSS, `lang`-Auszeichnung der englischen Absätze); `docs/birchville.css` des Subprojekts mit SanskritMetrik synchronisiert.
+
+### Plattform- & Backend-Stabilität
+- `build.py` prüft die Voraussetzung `pandoc` (getestet mit 3.14) und erzeugt die Analyse-Abschnitte je Sprache; `README.md` aktualisiert.
+
 ## v0.5.0 (2026-12-01)
 
 ### Datenintegrität & Kernfunktionen
